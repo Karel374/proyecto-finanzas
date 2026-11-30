@@ -1,6 +1,6 @@
 # Especificación: Kanomics, app de finanzas personales
 
-Versión 1.1 · 24 de noviembre de 2026 · Karel
+Versión 1.2 · 29 de noviembre de 2026 · Karel
 
 ## 1. Visión y alcance
 
@@ -18,7 +18,7 @@ Principios que deben respetarse en todo el código:
 
 - **Nombre:** Kanomics. Reemplaza a "Finanzas" en la landing, la pantalla de ingreso, el menú y los títulos de página.
 - **Público:** personas que quieren ordenar su dinero (primero Ecuador y Latinoamérica), un grupo limitado de usuarios y reclutadores que revisan el proyecto como portafolio. Por eso la app tiene que verse y funcionar a nivel profesional, con costo $0.
-- **Idiomas:** español (principal) e inglés. La landing ya tiene las dos versiones: `/` en español y `/en` en inglés, con selector de idioma. La app por dentro se traduce en la fase 4c, con los textos sacados a diccionarios.
+- **Idiomas:** español (principal) e inglés. La landing ya tiene las dos versiones: `/` en español y `/en` en inglés, con selector de idioma. La app por dentro se traduce en la fase 4d, con los textos sacados a diccionarios.
 
 ### Paquetes de país
 
@@ -36,7 +36,7 @@ La app no se encierra en Ecuador. Se separa en dos capas:
 | Seguro de depósitos | Cosede, $32.000 | Se oculta o lleva su propio dato |
 | Seguridad social | IESS, 9,45 % | Se configura |
 
-Ecuador es el primer y, por ahora, único paquete. Agregar un país es escribir su paquete, no reescribir la app. Las reglas de la sección 6 sobre moneda y fechas pasan a leer el paquete del usuario en la fase 4c; hasta entonces siguen fijas en Ecuador.
+Ecuador es el primer y, por ahora, único paquete. Agregar un país es escribir su paquete, no reescribir la app. Las reglas de la sección 6 sobre moneda y fechas pasan a leer el paquete del usuario en la fase 4d; hasta entonces siguen fijas en Ecuador.
 
 ### Modo demo
 
@@ -67,7 +67,7 @@ El stack es de nivel producción desde el primer día: PostgreSQL, autenticació
 | Pruebas | Vitest para lógica, Playwright de extremo a extremo | Fórmulas y flujos principales cubiertos |
 | Calidad | ESLint, Prettier, Husky con lint-staged | El código se revisa antes de cada commit |
 | Integración continua | GitHub Actions | Gratis e ilimitado con el repositorio público. Corre lint, tipos, pruebas, migraciones y build en cada push |
-| 3D y movimiento | three con React Three Fiber, GSAP con ScrollTrigger, Lenis y Motion | La moneda 3D de la landing se dibuja en tiempo real; GSAP dirige la coreografía del scroll y Lenis lo suaviza. Motion queda para las micro-animaciones dentro de la app. Todo gratis, cargado de forma diferida y apagado con "reducir movimiento" |
+| Movimiento | GSAP con ScrollTrigger, Lenis y Motion | GSAP dirige las secciones fijas y los trazos con el scroll, Lenis lo suaviza y Motion anima los componentes (botones, pestañas, acordeones, cambios de pantalla). Todo gratis, cargado de forma diferida y apagado con "reducir movimiento" |
 | Tipografía | Geist y Geist Mono con `next/font` | Grotesca geométrica limpia para titulares y texto; la mono para rótulos técnicos y cifras |
 | Monitoreo | Sentry | Plan Developer gratuito con 5.000 errores al mes, de sobra para un usuario |
 | Despliegue | Vercel Hobby con Neon Free y la dirección gratuita .vercel.app | $0 para un proyecto personal sin fines comerciales |
@@ -153,30 +153,73 @@ docker-compose.yml
 .github/workflows/ci.yml
 ```
 
-## 3. Diseño visual
+## 3. Marca y diseño visual
 
-La paleta elegida es la A, azul tinta, con modo claro, modo oscuro y opción de seguir el sistema. Verde, rojo y ámbar quedan reservados para significado y nunca se usan como color de marca.
+Decidido el 29 de noviembre de 2026. Reemplaza a la dirección anterior (la moneda 3D de titanio y su historia vertical), que se descartó: la landing ya no cuenta una metáfora, **muestra el producto funcionando**. Landing y app comparten un solo sistema de diseño: mismos tokens, misma tipografía y los mismos componentes.
+
+### La marca
+
+- **Nombre:** Kanomics, escrito en minúsculas en el logotipo (`kanomics`) y con mayúscula inicial en el texto corrido.
+- **Símbolo:** una placa de esquinas suaves con una "k" geométrica. Su brazo superior sube a 45° como la línea de un gráfico y termina en un **punto lima**: el dato, el momento en que tu dinero va hacia arriba. El punto de la "i" del logotipo repite ese punto.
+- **Logotipo:** el símbolo y la palabra en Geist SemiBold con el espaciado cerrado (−3,5 %), convertida a trazos para que se vea igual en todas partes.
+- **Archivos** en `public/marca/`, todos en SVG:
+
+| Archivo | Uso |
+| --- | --- |
+| `logo.svg` | Logotipo principal sobre fondos claros |
+| `logo-sobre-oscuro.svg` | Sobre tinta o fotos oscuras; placa de acero con degradado |
+| `logo-sobre-lima.svg` | Sobre fondos lima |
+| `logo-mono-tinta.svg` y `logo-mono-blanco.svg` | Un solo color: documentos, sellos, marcas de agua |
+| `simbolo.svg` | Ícono de la app y favicon (`app/icon.svg`) |
+| `simbolo-acero.svg`, `simbolo-plata.svg`, `simbolo-lima.svg` | Variantes de color del símbolo |
+| `simbolo-mono-tinta.svg` y `simbolo-mono-blanco.svg` | Símbolo de un solo color |
+
+Reglas del logo: aire mínimo alrededor igual a la altura del punto; tamaño mínimo de 16 px para el símbolo y 96 px de ancho para el logotipo; nunca se estira, se rota, se le pone sombra ni se cambia el color del punto por uno que no sea lima, tinta o blanco.
+
+### Paleta
+
+La base es **plata y azul acero** (tono de 211°). El acento se obtiene girando la rueda de color **125°** desde ese azul: un **lima eléctrico** (tono de 86°). El azul acero da seriedad y calma; el lima da energía y marca dónde mirar. Es un contraste de alto nivel, propio de la tecnología financiera actual, sin parecerse a un banco tradicional.
+
+| Color de marca | Valor | Uso |
+| --- | --- | --- |
+| Tinta | #0B1523 | Texto principal, botón primario, secciones oscuras |
+| Acero 900 | #1B2C41 | Superficies oscuras, degradado del símbolo |
+| Acero 700 | #36506D | Texto secundario, enlaces, foco |
+| Acero 500 | #5B7591 | Leyendas, íconos, ejes de gráficos |
+| Acero 300 | #8FA3B7 | Líneas de gráficos secundarias, texto sobre oscuro |
+| Plata 200 | #CAD3DD | Bordes fuertes, separadores |
+| Plata 100 | #E5EAF0 | Bordes finos, placas claras |
+| Niebla | #F5F7FA | Bandas y fondos de tarjeta |
+| Lima | #A9EF4D | Acento de marca: el punto, chips "Nuevo", último punto de un gráfico, botón sobre tinta |
+| Lima texto | #446F0B | Lima legible sobre blanco (contraste 6:1) |
+
+El lima es **solo de marca**: nunca pinta un monto. Verde, rojo y ámbar siguen reservados para significado.
 
 ### Tokens de color
 
-Cada color se define una sola vez como variable CSS y todos los componentes usan la variable, nunca el hexadecimal directo.
+Cada color se define una sola vez como variable CSS en `app/globals.css` y todos los componentes usan la variable, nunca el hexadecimal directo. Modo claro, modo oscuro y opción de seguir el sistema. La landing usa el modo claro con bandas oscuras puntuales.
 
 | Token | Uso | Claro | Oscuro |
 | --- | --- | --- | --- |
-| `--fondo` | Fondo de la página | #EEF2FA | #0B1220 |
-| `--superficie` | Tarjetas y paneles | #FFFFFF | #121A2B |
-| `--superficie-2` | Campos, filas en hover | #F5F7FC | #1A2438 |
-| `--borde` | Líneas finas | #DCE3EF | #26324A |
-| `--texto` | Texto principal | #0F172A | #E6ECF5 |
-| `--texto-2` | Texto secundario | #475569 | #A3B0C5 |
-| `--texto-3` | Leyendas y marcas de agua | #64748B | #7D8AA3 |
-| `--marca` | Tarjeta de balance, ítem activo del menú | #1E3A8A | #1E40AF |
-| `--acento` | Botones, enlaces, foco | #2563EB | #60A5FA |
-| `--acento-suave` | Fondos de selección | #DBEAFE | #1E3A5F |
-| `--ingreso` | Montos y etiquetas de ingreso | #15803D | #4ADE80 |
-| `--ingreso-fondo` | Fondo de etiqueta de ingreso | #DCFCE7 | #12301F |
-| `--gasto` | Montos de gasto, estado crítico | #B91C1C | #F87171 |
-| `--gasto-fondo` | Fondo de etiqueta de gasto | #FEE2E2 | #3A1517 |
+| `--fondo` | Fondo de la página | #FFFFFF | #0B1523 |
+| `--fondo-2` | Bandas y fondos de tarjeta | #F5F7FA | #101D2E |
+| `--superficie` | Tarjetas y paneles | #FFFFFF | #142338 |
+| `--superficie-2` | Campos, filas en hover | #F5F7FA | #1B2C41 |
+| `--borde` | Líneas finas | #E5EAF0 | #23364D |
+| `--borde-fuerte` | Separadores y bordes de campos | #CAD3DD | #36506D |
+| `--texto` | Texto principal | #0B1523 | #EEF2F7 |
+| `--texto-2` | Texto secundario | #36506D | #B4C2D2 |
+| `--texto-3` | Leyendas | #536C88 | #8FA3B7 |
+| `--primario` | Botón primario, ítem activo del menú | #0B1523 | #EEF2F7 |
+| `--sobre-primario` | Texto sobre el primario | #FFFFFF | #0B1523 |
+| `--acento` | Enlaces y anillo de foco | #36506D | #8FA3B7 |
+| `--lima` | Acento de marca | #A9EF4D | #A9EF4D |
+| `--lima-texto` | Lima legible | #446F0B | #C4F57E |
+| `--lima-suave` | Fondo de chips de marca | #EEFAD9 | #22341A |
+| `--ingreso` | Montos y etiquetas de ingreso | #0F7B4F | #4ADE80 |
+| `--ingreso-fondo` | Fondo de etiqueta de ingreso | #DDF5EA | #12301F |
+| `--gasto` | Montos de gasto, estado crítico | #B92E48 | #F47C8E |
+| `--gasto-fondo` | Fondo de etiqueta de gasto | #FCE4E8 | #3A1520 |
 | `--alerta` | Advertencias | #B45309 | #FBBF24 |
 | `--alerta-fondo` | Fondo de advertencia | #FEF3C7 | #3A2A0B |
 
@@ -185,12 +228,23 @@ Reglas de uso del color:
 - Un monto nunca depende solo del color. El gasto lleva el signo − y el ingreso el signo +, además de su color.
 - Toda alerta lleva ícono y texto. El ámbar o el rojo solos no bastan.
 - Solo hay un botón primario por pantalla.
+- Todo texto cumple contraste AA en los dos temas.
 
 ### Tipografía
 
-- Fuente IBM Plex Sans cargada con `next/font`, con respaldo `system-ui, sans-serif`.
-- Escala fija de tamaños: 12, 14, 16, 20, 28 y 36 px. El balance grande usa 36 px.
-- Todas las cifras usan `font-variant-numeric: tabular-nums` para que las columnas de montos queden alineadas.
+- **Geist** para todo el texto y **Geist Mono** para cifras de tablas, rótulos técnicos y la ficha técnica, cargadas con `next/font`. IBM Plex Sans se retira.
+- Escala de la app: 12, 14, 16, 20, 28 y 36 px. El balance grande usa 36 px.
+- Escala de la landing: titulares de 40 a 88 px con `clamp()`, espaciado de −3 % en titulares grandes.
+- Todas las cifras usan `font-variant-numeric: tabular-nums`.
+
+### Botones
+
+Estilo Apple: píldoras, movimiento físico y nada de bordes duros.
+
+- **Primario:** píldora de 48 px (56 px en la landing) en `--primario`, con un brillo interior arriba y una sombra suave. A la derecha, una **flecha dentro de un círculo** que se desliza al pasar el mouse.
+- **Secundario:** píldora blanca con borde fino y la misma flecha.
+- **Sobre tinta:** píldora lima con texto tinta; es el botón de cierre de la landing.
+- **Comportamiento:** al presionar se encoge a 0,97 con un resorte corto; el hover nunca mueve el diseño; foco visible con anillo de 2 px en `--acento`. Con "reducir movimiento" solo cambia el color.
 
 ### Distribución en escritorio
 
@@ -200,53 +254,41 @@ Reglas de uso del color:
 - Atajos de teclado: `N` abre el formulario de registro, `/` enfoca el buscador de movimientos y `Esc` cierra cualquier panel.
 - El menú se agrupa en cinco bloques. Día a día: Inicio, Movimientos, Cuentas y Presupuestos. Futuro: Metas y plan, Patrimonio, Deudas e Inversión. Crecer: Ingresos y Empleo. Entender: Análisis y Recomendaciones. Herramientas: Revisión mensual, Préstamos, Impuestos y Ajustes.
 
-### Dirección visual de Kanomics
-
-Decidido el 24 de noviembre de 2026. Reemplaza a la "casa de moneda de noche" (negro y latón), que se descartó por verse barata y por asociarse a cripto y casinos.
-
-- **Blanco y profesional.** Fondo blanco, tinta casi negra, líneas finas como estructura y un solo acento. Se ve formal por lo sobrio y un poco futurista por el titanio y el movimiento.
-- **Calidad de película.** Luz de estudio sobre el metal, movimiento continuo y sin cortes, cámara que acompaña y ritmo pausado. Nada de efectos de plantilla.
-- **Un solo sistema de diseño** para la landing y la app: mismos tokens, misma tipografía y componentes reutilizables. Los tokens azules de esta sección se migran a la familia de abajo antes de la fase 5.
-- **Descartado:** el negro con latón, la nube difuminada de fondo, la moneda que se multiplica en muchas monedas y la alcancía de aire infantil.
-
-| Token | Uso | Valor |
-| --- | --- | --- |
-| `--k-fondo` | Fondo | #FFFFFF |
-| `--k-fondo-2` | Bandas y tarjetas | #F4F6F8 |
-| `--k-tinta` | Texto principal y botón primario (píldora) | #0E1116 |
-| `--k-tinta-2` | Texto secundario | #5B6472 |
-| `--k-tinta-3` | Leyendas | #8A93A0 |
-| `--k-linea` | Líneas finas | #E3E7EC |
-| `--k-pizarra` | Degradado del nombre gigante | #8FA3B8 → blanco |
-| `--k-acento` | Lo ahorrado: solo datos de ahorro y el trazo final | #0E9F6E |
-
-La moneda es de **titanio cepillado** (plata fría con reflejos azulados), con acabado "proof": campo espejo y relieve escarchado.
-
 ### Landing pública
 
 La dirección `/` (español) y `/en` (inglés) es una landing para quien no tiene sesión; quien ya entró va directo a `/panel`. Su acción principal es "Entrar con Google", con "Probar la demo" al lado.
 
-**La idea: una historia vertical.** Se inspira en la idea, no en la ejecución, de dos sitios de referencia: el de United Carriers (un objeto viaja de arriba hacia abajo con el scroll, visto desde arriba, y cada parada del recorrido es un capítulo) y el de Airform (el producto delante del nombre gigante, calma entre efecto y efecto, ficha técnica con líneas finas). El objeto protagonista es **una sola moneda 3D** de la marca, que nunca se multiplica.
+**La idea: vender resultados mostrando el producto real.** Nada de metáforas: el visitante ve el panel de Kanomics funcionando, con movimiento fluido y scroll inmersivo, y entiende en segundos qué va a obtener. Estructura de landing fintech moderna: navegación flotante, hero con panel vivo, rejilla de funciones, un recorrido fijo que cambia con el scroll, un panel interactivo y un cierre fuerte.
 
-1. **Entrada.** Mientras la página termina de cargar, la moneda cae, aterriza de canto, gira como una moneda real sobre la mesa (disco de Euler) y se detiene de frente, delante del nombre KANOMICS en gigante; el nombre se escribe mientras ella se frena. Dura unos 2,5 s, se salta con scroll o clic, corre solo en la primera visita de la sesión y nunca bloquea el contenido, que ya está en el HTML.
-2. **El viaje.** Al bajar, la moneda rueda por un carril central y **dibuja una línea a su paso**: por delante el camino punteado, por detrás el trazo sólido. En el capítulo del problema la línea zigzaguea (el dinero que se escapa); desde la misión va recta; al final termina en el color del ahorro. Es el mensaje: tu dinero se desparramaba y terminas ahorrándolo.
-3. **Los capítulos**, a los lados del carril:
-   - 01 · El problema: "El dinero no se pierde. Se escapa."
-   - 02 · La misión: "Que cada dólar tenga un destino." Las tres preguntas: ¿cuánto me queda?, ¿en qué se me va?, ¿qué debería hacer?
-   - 03 · Cómo funciona: tres estaciones (registrar, entender, decidir), cada una con una pantalla real de la app con datos de ejemplo. Lo que aún no está construido lleva la etiqueta "Próximamente".
-   - 04 · Dónde funciona: el paquete Ecuador y la idea de los paquetes de país.
-   - 05 · Privacidad.
-   - 06 · Quién la hace: el creador y la **ficha técnica** para reclutadores (stack, datos, acceso, calidad, movimiento, idiomas, costo).
-   - Final: "Lo que se te escapaba, ahora se queda." La moneda se posa sobre una tarjeta de inicio de sesión con "Entrar con Google" y "Probar la demo".
-4. **Pie.** El nombre KANOMICS gigante dibujado en puntos, el idioma, el enlace al código y el año.
+Las secciones, en orden:
+
+0. **Navegación flotante.** Píldora blanca translúcida centrada arriba: logotipo, Producto (menú con las funciones), Cómo funciona, Privacidad, Ficha técnica, selector ES/EN y botón "Probar la demo". Al bajar se compacta, y un fondo suave se desliza bajo el enlace de la sección activa.
+1. **Hero.** Chip lima "Nuevo · …", titular grande, subtítulo, los dos botones y, a la derecha, **el panel vivo**: tarjetas de balance del mes, gastado hoy, tasa de ahorro y salud financiera; un gráfico de línea que se dibuja con un cursor que recorre los días; y avisos de recomendaciones con su porqué. Al cargar, el panel se arma por piezas, las cifras cuentan hasta su valor y el gráfico se traza. Fondo plata con un degradado acero muy sutil y una rejilla fina.
+2. **Cinta de funciones.** Una cinta que se desplaza sola con chips de ícono: Presupuestos, Metas, Deudas, Patrimonio, Inversión, Deducibles SRI, Recurrentes, Análisis, Revisión mensual… Se pausa al pasar el mouse.
+3. **Las tres preguntas.** ¿Cuánto me queda?, ¿en qué se me va? y ¿qué debería hacer?, cada una respondida por un mini panel animado.
+4. **Rejilla de funciones (bento).** Tarjetas de distinto tamaño: cuentas con sus saldos, presupuestos con barras que cambian de estado al 80 % y al 100 %, metas con su anillo de progreso, deudas con avalancha contra bola de nieve, un registro que se escribe solo en menos de 10 segundos y una recomendación con el dato que la disparó.
+5. **Recorrido fijo.** A la izquierda una lista (Registrar, Cuentas, Presupuestos, Metas, Análisis, Recomendaciones) que se marca sola; a la derecha un panel grande que se queda fijo y cambia de pantalla con el scroll, con transiciones suaves entre una y otra.
+6. **Panel interactivo.** Un panel de verdad para tocar: pestañas de día, semana, mes y año; gráfico con detalle al pasar el mouse; y el simulador "¿Qué pasa si…?" con un deslizador que recalcula el ahorro al instante. Usa las mismas funciones de `lib/calculos/` que la app, sobre un juego de datos de ejemplo.
+7. **Empieza en tres pasos.** 01 Entra con Google, 02 Elige tu país, 03 Registra tu primer gasto; una línea los une y se llena con el scroll.
+8. **Cifras del producto.** Contadores que suben al aparecer, todos verdaderos y verificables: 28 reglas de recomendación, 22 gráficos de análisis, menos de 10 segundos para registrar, $0 de costo, 2 idiomas y 0 datos enviados a terceros.
+9. **Privacidad.** Datos separados por usuario, ningún dato financiero sale a terceros, sin IA externa, código abierto para revisarlo.
+10. **Para quién.** Estudiantes y pasantes, profesionales jóvenes, freelancers y quien quiere salir de deudas, cada uno con lo que la app le resuelve.
+11. **Dónde funciona.** El paquete Ecuador (dólares, SRI, IESS, Cosede) y la idea de los paquetes de país.
+12. **Precio.** Una sola tarjeta: $0, todo incluido, para siempre. Es la cifra más real de todas.
+13. **Ficha técnica y creador.** Para reclutadores: stack, datos, acceso, calidad, movimiento, idiomas y costo, con líneas finas y Geist Mono. La historia del creador la escribe Karel; mientras no exista, no se inventa.
+14. **Preguntas frecuentes.** Acordeón con animación de altura.
+15. **Cierre.** Banda tinta con un brillo lima suave: "Tu dinero, por fin claro." y la tarjeta de entrada con "Entrar con Google" (botón lima) y "Probar la demo".
+16. **Pie.** Logotipo, enlaces, idioma, enlace al código, año y la palabra `kanomics` gigante en el borde inferior, recortada.
+
+**Movimiento.** Lenis suaviza el scroll; GSAP con ScrollTrigger dirige las secciones fijas, los trazos y las barras de progreso; Motion se encarga de los componentes (botones, pestañas, acordeón, cambio de pantallas con `layout` y `AnimatePresence`). Animaciones solo con `transform` y `opacity`, con curvas de salida y resortes cortos. Cada sección entra con una aparición escalonada leve; nada rebota ni gira sin motivo.
 
 Reglas:
 
-- **Datos de ejemplo.** Todo monto que se muestra es de ejemplo y lo dice. No hay testimonios, cifras de uso ni logos inventados. La historia del creador la escribe Karel; mientras no exista, no se inventa.
-- **Textos.** Hablan de lo que hace el sistema y de su visión, nunca de números de fase.
-- **Rendimiento.** La landing sale estática. El 3D se carga después del texto, con resolución limitada, y se pausa fuera de pantalla. Sin videos.
-- **Accesibilidad.** Contraste AA, todo usable con teclado, y con "reducir movimiento" no hay entrada, scroll suave ni viaje: el contenido se ve completo y quieto. Funciona desde 360 px de ancho; en celular el carril pasa al borde izquierdo.
-- **Sin WebGL**, la página se ve completa sin la moneda.
+- **Datos de ejemplo, producto real.** Los paneles son componentes reales de la app alimentados con un juego de datos de ejemplo, y llevan la etiqueta "Datos de ejemplo". No hay testimonios, cifras de uso, logos de clientes ni porcentajes de mercado inventados: las únicas cifras son las del propio producto.
+- **Textos.** Hablan de lo que hace el sistema y de lo que el usuario consigue, nunca de números de fase.
+- **Rendimiento.** La landing sale estática. Los gráficos de la landing son SVG propios, no ECharts, para que pese poco. Sin videos ni 3D. Las animaciones se pausan fuera de pantalla.
+- **Accesibilidad.** Contraste AA, todo usable con teclado, y con "reducir movimiento" no hay scroll suave, secciones fijas ni contadores: el contenido se ve completo y quieto. Funciona desde 360 px de ancho; en celular el recorrido fijo pasa a pestañas.
+- **Sin JavaScript**, el contenido completo está en el HTML.
 
 ## 4. Categorías
 
@@ -1120,7 +1162,7 @@ Ajustes concentra todo lo configurable, y los datos del usuario siempre se puede
 
 ## 24. Orden de construcción y criterios de aceptación
 
-Todo se construye de una vez, pero en 16 fases encadenadas, más las fases 4b y 4c que se agregaron después. Cada fase empieza solo cuando la anterior cumple sus criterios y la integración continua está en verde.
+Todo se construye de una vez, pero en 16 fases encadenadas, más las fases 4b, 4c y 4d que se agregaron después. Cada fase empieza solo cuando la anterior cumple sus criterios y la integración continua está en verde.
 
 ### Cómo se trabaja
 
@@ -1136,8 +1178,9 @@ Todo se construye de una vez, pero en 16 fases encadenadas, más las fases 4b y 
 | 2. Autenticación y siembra | Auth.js con acceso de desarrollo y Google, siembra por usuario, menú lateral por bloques y tema | Un usuario nuevo entra y ya tiene 15 categorías, sus ajustes, la cuenta Efectivo y las ideas semilla. Un usuario no puede leer datos de otro (prueba incluida). El botón de desarrollo no aparece en el build de producción |
 | 3. Núcleo | `lib/dinero.ts`, `lib/fechas.ts` y la capa `lib/datos/` | Pruebas de semana de lunes a domingo, de la zona de Ecuador cerca de medianoche y de meses de 28, 29, 30 y 31 días |
 | 4. Cuentas y movimientos | Cuentas, transferencias, cuadrar con el banco, panel de registro, plantillas, página de movimientos, recurrentes y su cron | Un gasto se registra solo con teclado en menos de 10 segundos. Una transferencia no cambia ingresos ni gastos. Un recurrente del día 31 cae el 30 de noviembre. Correr el cron dos veces no duplica nada |
-| 4b. Landing pública | Landing de Kanomics en `/` y `/en` con la historia vertical y la moneda 3D de la sección 3, el panel pasa a `/panel` y la pantalla de ingreso adopta el mismo estilo blanco | Sin sesión, `/` muestra la landing y "Entrar con Google" inicia sesión; con sesión, `/` y `/en` llevan a `/panel`. La entrada se salta y corre una vez por sesión. Con "reducir movimiento" o sin WebGL todo el contenido se ve sin animación. Contraste AA y uso con teclado comprobados. Se ve bien en 360 px, 768 px y escritorio |
-| 4c. Idiomas, países y demo | Textos de la app en diccionarios español/inglés, paquete de país (Ecuador primero) elegido al entrar y modo demo sin cuenta | Toda pantalla se ve completa en los dos idiomas. Cambiar de paquete cambia moneda, formato y zona horaria sin tocar las fórmulas. Un visitante entra a la demo sin cuenta y el cron borra los usuarios demo de más de 24 horas |
+| 4b. Marca y landing | Marca completa en `public/marca/` (sección 3), tokens nuevos en `globals.css`, botones estilo Apple como componentes reutilizables y la landing de la sección 3 en `/` y `/en`, con su panel vivo y su panel interactivo. Se retiran la moneda 3D, three y React Three Fiber. La pantalla de ingreso adopta la marca | Sin sesión, `/` muestra la landing y "Entrar con Google" inicia sesión; con sesión, `/` y `/en` llevan a `/panel`. Las cifras del panel interactivo salen de `lib/calculos/` y tienen pruebas. Con "reducir movimiento" o sin JavaScript todo el contenido se ve sin animación. Contraste AA y uso con teclado comprobados. Se ve bien en 360 px, 768 px y escritorio. Lighthouse de rendimiento y accesibilidad de 90 o más |
+| 4c. Sistema de diseño en la app | La app por dentro adopta los tokens, Geist, los botones y el logotipo: menú lateral, panel de registro, cuentas, movimientos y modo oscuro | Ninguna pantalla usa los tokens azules viejos ni IBM Plex. Contraste AA en claro y oscuro. Las pruebas de extremo a extremo siguen en verde |
+| 4d. Idiomas, países y demo | Textos de la app en diccionarios español/inglés, paquete de país (Ecuador primero) elegido al entrar y modo demo sin cuenta | Toda pantalla se ve completa en los dos idiomas. Cambiar de paquete cambia moneda, formato y zona horaria sin tocar las fórmulas. Un visitante entra a la demo sin cuenta y el cron borra los usuarios demo de más de 24 horas |
 | 5. Panel de inicio | Tarjetas, fórmulas 1 a 4, los tres gráficos con su vista de tabla | Cada fórmula tiene pruebas, incluido el caso "Sin datos". Los gráficos se ven bien en modo claro y oscuro |
 | 6. Presupuestos | Estados, cálculos, avisos y "Sugerir presupuestos" | Pruebas en 79,9 %, 80 %, 99,9 % y 100 %. Cada aviso aparece una sola vez por mes |
 | 7. Metas y plan a largo plazo | Metas, aportes, fondo de emergencia, horizonte, línea de vida, proyección a 1, 5 y 10 años, reparto en cascada e independencia financiera | El fondo se crea y se recalcula el día 1. Los aportes no cambian el balance. El reparto en cascada respeta la prioridad en casos de prueba |
@@ -1156,7 +1199,7 @@ Todo se construye de una vez, pero en 16 fases encadenadas, más las fases 4b y 
 - Sin `any` en TypeScript y sin errores de lint.
 - Cobertura de pruebas de al menos 80 % en `lib/calculos/` y `lib/reglas/`.
 - Ninguna consulta a la base fuera de `lib/datos/`.
-- Todo texto visible en español y en inglés (desde la fase 4c), con contraste AA en los dos temas.
+- Todo texto visible en español y en inglés (desde la fase 4d), con contraste AA en los dos temas.
 - Todo botón y campo usable con teclado y con foco visible.
 
 ## 25. Decisiones tomadas y pendientes
@@ -1182,13 +1225,13 @@ La meta es costo cero y todo quedó decidido con ese criterio. La especificació
 | Cron | Una sola ruta diaria, `api/cron/diario`, protegida con `CRON_SECRET` |
 | Avisos | Tabla `Aviso` con clave única por usuario, para que cada aviso se cree una sola vez |
 | Nombre | Kanomics |
-| Idiomas | Español e inglés. La landing primero (`/` y `/en`); la app en la fase 4c |
+| Idiomas | Español e inglés. La landing primero (`/` y `/en`); la app en la fase 4d |
 | Países | Ecuador es el primer paquete de país; la app se prepara para otros (sección 1) |
 | Modo demo | Sí: usuario temporal por visitante, borrado a las 24 horas por el cron, con límite de creación |
-| Landing pública | Historia vertical con una sola moneda 3D de titanio sobre blanco, inspirada en la idea de United Carriers y Airform (sección 3). Se descartan el negro y latón, la nube difuminada, la moneda que se multiplica y la alcancía |
-| Estilo de la app | La misma familia blanca y profesional de la landing; sus tokens reemplazan a los azules antes de la fase 5 |
-| Librerías de movimiento | three con React Three Fiber, GSAP, Lenis y Motion, cargadas de forma diferida. Sin Astro ni Framer: un solo proyecto Next.js con componentes reutilizables |
-| Entrada con animación | Hecha en código, no en video ni con generadores de IA: la moneda de la entrada es la misma que viaja después |
+| Landing pública | Muestra el producto real: panel vivo en el hero, rejilla de funciones, recorrido fijo con el scroll, panel interactivo con las funciones de `lib/calculos/` y cifras verdaderas del producto (sección 3). Se descarta la moneda 3D y cualquier metáfora |
+| Marca | Plata y azul acero con lima como acento (125° de giro en la rueda de color), símbolo de la "k" con el punto lima y logotipo en Geist. Archivos en `public/marca/` |
+| Estilo de la app | El mismo sistema de la landing; sus tokens reemplazan a los viejos en la fase 4c, antes de la fase 5 |
+| Librerías de movimiento | GSAP, Lenis y Motion, cargadas de forma diferida. Sin 3D, sin Astro ni Framer: un solo proyecto Next.js con componentes reutilizables |
 | Pendiente para la fase 12 | "Dar por perdido" un préstamo: el dinero ya salió de la cuenta, así que el gasto no debe volver a restarse del saldo |
 
 ### Fuentes
