@@ -75,7 +75,7 @@ describe("build de producción", () => {
   it("sin sesión, / muestra la landing pública", async () => {
     const respuesta = await fetch(`${BASE}/`, { redirect: "manual" });
     expect(respuesta.status).toBe(200);
-    expect(await respuesta.text()).toContain("El dinero no se pierde. Se escapa.");
+    expect(await respuesta.text()).toContain("Todo tu dinero, en un solo panel.");
   });
 
   it("sin sesión, el panel manda a /ingresar", async () => {

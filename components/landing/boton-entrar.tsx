@@ -4,14 +4,10 @@ import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useState } from "react";
 
-export const CLASE_BOTON_PRIMARIO =
-  "bg-k-tinta text-k-sobre-tinta inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-medium transition-[background-color,translate,box-shadow] duration-200 hover:bg-[#262b33] hover:shadow-[0_12px_30px_-12px_rgba(14,17,22,0.6)] active:translate-y-px disabled:opacity-70";
-
-export const CLASE_BOTON_SECUNDARIO =
-  "border-k-linea-fuerte text-k-tinta hover:border-k-tinta inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3.5 text-sm font-medium transition-colors duration-200";
+import { claseBoton, Flecha, type VarianteBoton } from "./boton";
 
 /** Ícono oficial de Google, en sus colores: la marca lo exige así en el botón de inicio de sesión. */
-function LogoGoogle() {
+export function LogoGoogle() {
   return (
     <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">
       <path
@@ -38,18 +34,24 @@ function LogoGoogle() {
 export function BotonEntrar({
   google,
   textos,
+  variante = "acero",
+  tam = "lg",
   className = "",
 }: {
   google: boolean;
   textos: { entrar: string; abriendo: string; sinGoogle: string };
+  variante?: VarianteBoton;
+  tam?: "md" | "lg";
   className?: string;
 }) {
   const [entrando, setEntrando] = useState(false);
+  const clase = `${claseBoton(variante, tam)} ${className}`;
 
   if (!google) {
     return (
-      <Link href="/ingresar" className={`${CLASE_BOTON_PRIMARIO} ${className}`}>
-        {textos.sinGoogle}
+      <Link href="/ingresar" className={clase}>
+        <span>{textos.sinGoogle}</span>
+        <Flecha />
       </Link>
     );
   }
@@ -61,12 +63,13 @@ export function BotonEntrar({
         setEntrando(true);
         void signIn("google", { callbackUrl: "/panel" });
       }}
-      className={`${CLASE_BOTON_PRIMARIO} ${className}`}
+      className={clase}
     >
       <span className="grid size-6 place-items-center rounded-full bg-white">
         <LogoGoogle />
       </span>
-      {entrando ? textos.abriendo : textos.entrar}
+      <span>{entrando ? textos.abriendo : textos.entrar}</span>
+      <Flecha />
     </button>
   );
 }

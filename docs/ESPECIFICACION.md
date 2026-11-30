@@ -67,7 +67,7 @@ El stack es de nivel producción desde el primer día: PostgreSQL, autenticació
 | Pruebas | Vitest para lógica, Playwright de extremo a extremo | Fórmulas y flujos principales cubiertos |
 | Calidad | ESLint, Prettier, Husky con lint-staged | El código se revisa antes de cada commit |
 | Integración continua | GitHub Actions | Gratis e ilimitado con el repositorio público. Corre lint, tipos, pruebas, migraciones y build en cada push |
-| Movimiento | GSAP con ScrollTrigger, Lenis y Motion | GSAP dirige las secciones fijas y los trazos con el scroll, Lenis lo suaviza y Motion anima los componentes (botones, pestañas, acordeones, cambios de pantalla). Todo gratis, cargado de forma diferida y apagado con "reducir movimiento" |
+| Movimiento | Motion y Lenis | Motion anima los componentes y las secciones atadas al scroll (`useScroll`): el panel que sale de las montañas, el recorrido fijo, las pestañas y los contadores. Lenis suaviza el scroll. Todo gratis y apagado con "reducir movimiento" |
 | Tipografía | Geist y Geist Mono con `next/font` | Grotesca geométrica limpia para titulares y texto; la mono para rótulos técnicos y cifras |
 | Monitoreo | Sentry | Plan Developer gratuito con 5.000 errores al mes, de sobra para un usuario |
 | Despliegue | Vercel Hobby con Neon Free y la dirección gratuita .vercel.app | $0 para un proyecto personal sin fines comerciales |
@@ -289,7 +289,7 @@ Las secciones, en orden:
 15. **Cierre.** Banda tinta con un brillo lima suave: "Tu dinero, por fin claro." y la tarjeta de entrada con "Entrar con Google" (botón lima) y "Probar la demo".
 16. **Pie.** Logotipo, enlaces, idioma, enlace al código, año y la palabra `kanomics` gigante en el borde inferior, recortada.
 
-**Movimiento.** Lenis suaviza el scroll; GSAP con ScrollTrigger dirige las secciones fijas, los trazos y las barras de progreso; Motion se encarga de los componentes (botones, pestañas, acordeón, cambio de pantallas con `layout` y `AnimatePresence`). Animaciones solo con `transform` y `opacity`, con curvas de salida y resortes cortos. Cada sección entra con una aparición escalonada leve; nada rebota ni gira sin motivo.
+**Movimiento.** Lenis suaviza el scroll; Motion dirige las secciones atadas al scroll con `useScroll` (hero, recorrido fijo) y los componentes (botones, pestañas, acordeón, cambio de pantallas con `layout` y `AnimatePresence`). Animaciones solo con `transform` y `opacity`, con curvas de salida y resortes cortos. Con "reducir movimiento" el diseño cambia por CSS (`motion-reduce:`), sin depender de JavaScript.
 
 Reglas:
 
@@ -1240,7 +1240,7 @@ La meta es costo cero y todo quedó decidido con ese criterio. La especificació
 | Landing pública | Muestra el producto real: panel vivo en el hero, rejilla de funciones, recorrido fijo con el scroll, panel interactivo con las funciones de `lib/calculos/` y cifras verdaderas del producto (sección 3). Se descarta la moneda 3D y cualquier metáfora |
 | Marca | Plata y azul acero con lima como acento (125° de giro en la rueda de color), símbolo de la "k" con el punto lima y logotipo en Geist. Archivos en `public/marca/` |
 | Estilo de la app | El mismo sistema de la landing; sus tokens reemplazan a los viejos en la fase 4c, antes de la fase 5 |
-| Librerías de movimiento | GSAP, Lenis y Motion, cargadas de forma diferida. Sin 3D, sin Astro ni Framer: un solo proyecto Next.js con componentes reutilizables |
+| Librerías de movimiento | Motion y Lenis. Sin 3D ni GSAP, sin Astro ni Framer: un solo proyecto Next.js con componentes reutilizables |
 | Pendiente para la fase 12 | "Dar por perdido" un préstamo: el dinero ya salió de la cuenta, así que el gasto no debe volver a restarse del saldo |
 
 ### Fuentes

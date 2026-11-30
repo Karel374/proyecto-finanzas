@@ -3,7 +3,8 @@
 import { signIn } from "next-auth/react";
 import { useState } from "react";
 
-import { CLASE_BOTON_PRIMARIO, CLASE_BOTON_SECUNDARIO } from "@/components/landing/boton-entrar";
+import { claseBoton, Flecha } from "@/components/landing/boton";
+import { LogoGoogle } from "@/components/landing/boton-entrar";
 
 /** Acepta solo rutas internas para no redirigir a otro sitio después de entrar. */
 function destinoSeguro(): string {
@@ -26,9 +27,13 @@ export function BotonesIngreso({ google, desarrollo }: { google: boolean; desarr
           type="button"
           disabled={entrando !== null}
           onClick={() => entrar("google")}
-          className={CLASE_BOTON_PRIMARIO}
+          className={`${claseBoton("tinta", "lg")} justify-between`}
         >
-          {entrando === "google" ? "Entrando…" : "Entrar con Google"}
+          <span className="grid size-6 place-items-center rounded-full bg-white">
+            <LogoGoogle />
+          </span>
+          <span>{entrando === "google" ? "Entrando…" : "Entrar con Google"}</span>
+          <Flecha />
         </button>
       )}
       {desarrollo && (
@@ -36,7 +41,7 @@ export function BotonesIngreso({ google, desarrollo }: { google: boolean; desarr
           type="button"
           disabled={entrando !== null}
           onClick={() => entrar("desarrollo")}
-          className={`${CLASE_BOTON_SECUNDARIO} disabled:opacity-70`}
+          className={claseBoton("blanco", "sinFlecha")}
         >
           {entrando === "desarrollo" ? "Entrando…" : "Entrar como desarrollador"}
         </button>

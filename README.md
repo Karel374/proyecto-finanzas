@@ -7,7 +7,8 @@ gastos deducibles del SRI y recibir recomendaciones que siempre explican de dón
 `Next.js 16` · `TypeScript estricto` · `PostgreSQL 18` · `Prisma 7` · `Costo de operación: $0`
 
 > Proyecto personal en construcción. Se desarrolla por fases (ver [Hoja de ruta](#hoja-de-ruta)).
-> Hoy están terminadas las fases **1 a 4**: dentro de la app ya se puede registrar gastos, ingresos y transferencias, llevar
+> Hoy están terminadas las fases **1 a 4b**: una landing que muestra el producto funcionando, con el
+> panel saliendo de detrás de una cordillera, y dentro de la app ya se puede registrar gastos, ingresos y transferencias, llevar
 > varias cuentas con sus saldos, cuadrarlas con el banco y programar movimientos recurrentes. El
 > panel de inicio, los presupuestos y el resto de módulos llegan en las fases siguientes. Las recomendaciones de la app serán educativas y no reemplazan la asesoría
 > de un profesional ni la consulta al SRI.
@@ -81,16 +82,16 @@ Estas reglas guían todo el código y no se negocian:
 
 ## Estado del proyecto
 
-| Fase                            | Estado                            |
-| ------------------------------- | --------------------------------- |
-| 1. Base                         | **Terminada**                     |
-| 2. Autenticación y siembra      | **Terminada**                     |
-| 3. Núcleo                       | **Terminada**                     |
-| 4. Cuentas y movimientos        | **Terminada**                     |
-| 4b. Marca y landing             | **En construcción** (marca lista) |
-| 4c. Sistema de diseño en la app | Pendiente                         |
-| 4d. Idiomas, países y demo      | Pendiente                         |
-| 5 a 16                          | Pendientes                        |
+| Fase                            | Estado        |
+| ------------------------------- | ------------- |
+| 1. Base                         | **Terminada** |
+| 2. Autenticación y siembra      | **Terminada** |
+| 3. Núcleo                       | **Terminada** |
+| 4. Cuentas y movimientos        | **Terminada** |
+| 4b. Marca y landing             | **Terminada** |
+| 4c. Sistema de diseño en la app | Pendiente     |
+| 4d. Idiomas, países y demo      | Pendiente     |
+| 5 a 16                          | Pendientes    |
 
 ### Qué incluye la fase 1
 
@@ -106,16 +107,98 @@ Estas reglas guían todo el código y no se negocian:
 
 ### Qué incluye la fase 2
 
-| Pieza                  | Qué es                                                                                                                                                     |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **La palabra**         | `kanomics` en Geist Black con el espaciado muy cerrado; el punto de la "i" es una esfera lima. Es la pieza principal.                                      |
-| **El ícono**           | Una "k" geométrica cuyo brazo sube como la línea de un gráfico y termina en un punto: el dato que va hacia arriba. Nunca va pegado a la palabra.           |
-| **Acabados del ícono** | Original (lima), Plata, Medianoche, Holograma, Neón y Tinta (favicon), más versiones de un solo color.                                                     |
-| **Paleta**             | Plata y azul acero de base; lima vibrante como acento. Ingresos, gastos, avisos y datos neutros van en degradados suaves, nunca en colores planos.         |
-| **Landing (próxima)**  | El panel de la app escondido detrás de una cordillera que se abre con el scroll, rejilla de funciones, recorrido fijo, panel interactivo y pasos animados. |
+| Pieza                    | Qué hace                                                                                                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Inicio de sesión**     | NextAuth v4 con sesiones JWT. Entra con Google si `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` están configuradas, o con el acceso de desarrollo en tu computadora.              |
+| **Acceso de desarrollo** | El botón "Entrar como desarrollador" entra con un usuario de prueba. Solo existe con `NODE_ENV=development` y `ACCESO_DESARROLLO=true`; si no, su ruta responde 404.            |
+| **Protección de rutas**  | `proxy.ts` manda a `/ingresar` a quien no tiene sesión, y al inicio a quien ya la tiene.                                                                                        |
+| **Siembra por usuario**  | Al crearse un usuario recibe, en una sola transacción, 15 categorías, sus ajustes por defecto, la cuenta Efectivo y 71 ideas de ingreso. Si algo falla, no queda nada a medias. |
+| **Menú lateral**         | Los cinco bloques de la especificación (Día a día, Futuro, Crecer, Entender y Herramientas), con el botón "Registrar" arriba. Por debajo de 1280 px se reduce a íconos.         |
+| **Tema**                 | Claro, oscuro o según el sistema. Se guarda en Ajustes y en una cookie, y se aplica antes de pintar la página para que no parpadee.                                             |
 
-El detalle completo (tokens, botones, secciones y reglas) está en la sección 3 de la
-[especificación](docs/ESPECIFICACION.md).
+Las secciones del menú muestran por ahora en qué fase se construyen.
+
+#### Por qué un adaptador de autenticación propio
+
+El adaptador oficial de Prisma para NextAuth crea el usuario y termina ahí. La especificación pide
+que el usuario y sus datos iniciales se creen juntos, así que `lib/datos/adaptador-auth.ts` crea el
+usuario y lo siembra dentro de la misma transacción. Con sesiones JWT solo hacen falta los métodos
+de usuario y de cuenta vinculada.
+
+### Qué incluye la fase 3
+
+| Pieza                   | Qué hace                                                                                                                                                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`lib/dinero.ts`**     | Formato `$1.234,50` de Ecuador, signo − o + según el tipo, porcentajes con un decimal (`12,5 %`), divisiones redondeadas al centavo, "Sin datos" al dividir para cero, y la lectura de lo que escribe el usuario a centavos.    |
+| **`lib/fechas.ts`**     | "Hoy" en la hora de Ecuador, semanas de lunes a domingo, los períodos Hoy, Esta semana, Este mes, Este año y Rango, días transcurridos y restantes, el período anterior para comparar y el ajuste del día 31 al último del mes. |
+| **Cliente del usuario** | `lib/datos/cliente.ts` agrega `usuarioId` a toda lectura, actualización y borrado, y lo fuerza en toda creación. Un id de otro usuario se comporta como si no existiera.                                                        |
+| **Acciones tipadas**    | `lib/acciones.ts` valida cada Server Action con Zod y responde siempre con un resultado tipado: los datos, o un código de error con su mensaje en español y el error de cada campo.                                             |
+
+#### Cómo se lee un monto
+
+El usuario puede escribir el monto como lo hace en Ecuador o como lo copió de otro lado. La regla
+es fija y está probada:
+
+| Escribe    | Se guarda        | Por qué                                                   |
+| ---------- | ---------------- | --------------------------------------------------------- |
+| `45,50`    | 4.550 centavos   | Solo con coma, la coma es decimal.                        |
+| `45.50`    | 4.550 centavos   | Solo con punto y sin grupos de tres, el punto es decimal. |
+| `1.234`    | 123.400 centavos | Solo con punto y en grupos de tres, el punto es de miles. |
+| `1.234,56` | 123.456 centavos | Con los dos, el último que aparece es el decimal.         |
+| `12,345`   | Se rechaza       | Serían tres decimales.                                    |
+
+#### Por qué un cliente del usuario y no un filtro en cada consulta
+
+Escribir `where: { usuarioId }` a mano en cada consulta funciona hasta el día en que alguien lo
+olvida. El cliente del usuario lo agrega solo, y una regla de ESLint impide que los módulos de
+`lib/datos/` usen el cliente crudo de Prisma. Solo cinco archivos de infraestructura pueden
+hacerlo: el propio cliente, la conexión, la siembra, el adaptador de autenticación y las tareas
+del cron.
+
+### Qué incluye la fase 4
+
+| Pieza                  | Qué hace                                                                                                                                                                                                         |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Panel de registro**  | Se abre con el botón "Registrar" o la tecla `N` desde cualquier pantalla, con el cursor en el monto y la última categoría ya elegida. `Enter` guarda y cierra; `Shift + Enter` guarda y deja el panel abierto.   |
+| **Gastos e ingresos**  | Monto, categoría con su color, fecha (con atajos Hoy y Ayer), cuenta y nota. El método de pago sale del tipo de cuenta. Un gasto de más de 5 veces el promedio de su categoría pide confirmación.                |
+| **Transferencias**     | Entre cuentas propias, desde el mismo panel. Mueven los saldos pero no cuentan como ingreso ni gasto.                                                                                                            |
+| **Plantillas**         | Hasta 6 accesos directos ("Almuerzo, $3,50, Alimentación, Efectivo") que registran con un clic y la fecha de hoy.                                                                                                |
+| **Página Movimientos** | Filtros por período, tipo, categorías, cuentas y texto; ingresos, gastos y balance del resultado; tabla agrupada por día con su subtotal; 50 por página; editar y borrar con "Deshacer". `/` enfoca el buscador. |
+| **Recurrentes**        | Reglas semanales, mensuales o anuales. El día 31 cae el último día de los meses cortos. Se pueden pausar, editar (solo afecta lo futuro) y borrar.                                                               |
+| **Cron diario**        | `api/cron/diario`, a las 00:05 de Ecuador según `vercel.json`, protegido con `CRON_SECRET`. Al abrir la app corre la misma generación como respaldo. Correrlo de más nunca duplica.                              |
+| **Página Cuentas**     | Saldo de cada cuenta (la tarjeta como deuda), total disponible, lo que se debe en tarjetas, próximos pagos, transferencias recientes y el botón "Cuadrar" para comparar con el saldo real del banco.             |
+
+#### Cómo se calcula el saldo
+
+Saldo inicial + ingresos − gastos + transferencias que entran − transferencias que salen, contando
+desde la fecha del saldo inicial. En una tarjeta de crédito el saldo es la deuda, así que los signos
+se invierten: un gasto con la tarjeta la sube y un pago desde el banco la baja.
+
+#### Por qué el cron no puede duplicar
+
+Cada recurrente guarda la última fecha que generó y solo avanza desde ahí. Además, la base tiene un
+índice único por recurrente y fecha, y la generación inserta con "saltar duplicados". Así, aunque
+el cron corra dos veces, o el cron y el respaldo corran al mismo tiempo, cada ocurrencia existe una
+sola vez. Hay pruebas para los dos casos.
+
+### Qué incluye la fase 4b: la marca y la landing de Kanomics
+
+Quien entra a `/` (español) o `/en` (inglés) sin sesión ve la landing; quien ya entró va directo a
+su panel, en `/panel`. La landing no cuenta una metáfora: **muestra el producto funcionando**.
+
+| Pieza                    | Qué hace                                                                                                                                                                               |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Marca**                | La palabra `kanomics` (Geist Black, punto de la "i" en esfera lima) y el ícono de la k en seis acabados: Original, Plata, Medianoche, Holograma, Neón y Tinta. SVG en `public/marca/`. |
+| **Hero**                 | Cielo plata y azul, el titular con el ícono metido entre las palabras y una cordillera con un volcán nevado que esconde el panel. Al bajar, las colinas se abren y el panel sube.      |
+| **Panel vivo**           | Tarjetas que cuentan hasta su valor, un cursor que recorre el gráfico, avisos y movimientos que entran solos y el período que cambia. Todo con datos de ejemplo, y lo dice.            |
+| **Recorrido fijo**       | Una lista a la izquierda que se marca sola y un panel quieto a la derecha que cambia de pantalla con el scroll: registrar, cuentas, presupuestos, metas y análisis.                    |
+| **Panel interactivo**    | Pestañas de día, semana, mes y año con detalle al pasar el mouse, y el simulador "¿Qué pasa si…?" que calcula con `lib/calculos/ahorro.ts`, la misma fórmula de la app.                |
+| **Más secciones**        | Cinta de funciones, las tres preguntas, rejilla de funciones, pasos 01-02-03, cifras con contadores, privacidad, para quién, paquete Ecuador, precio $0, ficha técnica y FAQ.          |
+| **Botones estilo Apple** | Píldoras con brillo interior y una flecha dentro de un círculo que se desliza; se encogen un poco al presionarlos.                                                                     |
+| **Colores**              | Plata y azul acero con lima de acento; ingresos, gastos y avisos en degradados suaves, nunca en colores planos.                                                                        |
+| **Cifras**               | Las que todavía no salen de datos reales viven en `lib/landing/cifras.ts`, marcadas como provisionales y con una nota de cómo sustentarlas.                                            |
+| **Accesibilidad**        | Con "reducir movimiento" el diseño cambia por CSS, sin scroll suave ni secciones atadas al scroll. Enlace para saltar al contenido, foco visible y uso con teclado.                    |
+| **Movimiento**           | Motion (`useScroll`, `layout`, `AnimatePresence`) y Lenis. Solo se animan `transform` y `opacity`; el panel vivo se pausa fuera de pantalla.                                           |
 
 ---
 
@@ -241,30 +324,30 @@ la migración. La base rechaza el dato aunque un error de código intente guarda
 
 ## Tecnologías utilizadas
 
-| Tecnología              | Versión         | Uso en el proyecto                                                                 | Documentación                        |
-| ----------------------- | --------------- | ---------------------------------------------------------------------------------- | ------------------------------------ |
-| Node.js                 | 24              | Entorno de ejecución.                                                              | https://nodejs.org/docs/             |
-| Next.js                 | 16.4.6          | Interfaz, Server Components, Server Actions y rutas de API en un solo proyecto.    | https://nextjs.org/docs              |
-| React                   | 19.3.1          | Componentes de la interfaz.                                                        | https://react.dev/                   |
-| TypeScript              | 6.0.3           | Tipado estricto en todo el código.                                                 | https://www.typescriptlang.org/docs/ |
-| Tailwind CSS            | 4.3.5           | Estilos a partir de los tokens de color del diseño.                                | https://tailwindcss.com/docs         |
-| PostgreSQL              | 18              | Base de datos, con `DATE`, `ENUM`, `TIMESTAMPTZ`, restricciones e índices.         | https://www.postgresql.org/docs/     |
-| Prisma ORM              | 7.10.1          | Esquema tipado, migraciones versionadas y acceso a datos.                          | https://www.prisma.io/docs           |
-| node-postgres           | 8.23.1          | Controlador de PostgreSQL que usa Prisma.                                          | https://node-postgres.com/           |
-| Zod                     | 4.6.7           | Validación de variables de entorno, formularios y acciones.                        | https://zod.dev/                     |
-| NextAuth                | 4.24.15         | Inicio de sesión con Google y acceso de desarrollo, con sesiones JWT.              | https://next-auth.js.org/            |
-| GSAP y Lenis            | 3.15.1 y 1.3.28 | Coreografía del scroll y scroll suave.                                             | https://gsap.com/docs/               |
-| Lucide                  | 1.77.0          | Íconos del menú y de los botones.                                                  | https://lucide.dev/                  |
-| date-fns y @date-fns/tz | 4.4.0 y 1.5.0   | Aritmética de fechas, semanas de lunes a domingo y la zona de Ecuador.             | https://date-fns.org/                |
-| Radix UI                | 1.8.1           | Paneles y diálogos accesibles: foco atrapado, Esc para cerrar, lector de pantalla. | https://www.radix-ui.com/            |
-| React Hook Form         | 7.92.0          | Formularios, validados con los mismos esquemas de Zod que las acciones.            | https://react-hook-form.com/         |
-| Playwright              | 1.65.1          | Pruebas de extremo a extremo con un navegador real.                                | https://playwright.dev/              |
-| Vitest                  | 5.1.0           | Pruebas unitarias y de integración.                                                | https://vitest.dev/                  |
-| ESLint                  | 10.15.0         | Análisis estático del código.                                                      | https://eslint.org/docs/latest/      |
-| Prettier                | 3.10.1          | Formato uniforme del código.                                                       | https://prettier.io/docs/            |
-| Husky y lint-staged     | 9.1.7 y 17.6.1  | Revisión automática antes de cada commit.                                          | https://typicode.github.io/husky/    |
-| Docker Compose          | 5               | PostgreSQL local, igual al de CI y producción.                                     | https://docs.docker.com/compose/     |
-| GitHub Actions          | —               | Integración continua en cada push.                                                 | https://docs.github.com/actions      |
+| Tecnología              | Versión          | Uso en el proyecto                                                                 | Documentación                        |
+| ----------------------- | ---------------- | ---------------------------------------------------------------------------------- | ------------------------------------ |
+| Node.js                 | 24               | Entorno de ejecución.                                                              | https://nodejs.org/docs/             |
+| Next.js                 | 16.4.6           | Interfaz, Server Components, Server Actions y rutas de API en un solo proyecto.    | https://nextjs.org/docs              |
+| React                   | 19.3.1           | Componentes de la interfaz.                                                        | https://react.dev/                   |
+| TypeScript              | 6.0.3            | Tipado estricto en todo el código.                                                 | https://www.typescriptlang.org/docs/ |
+| Tailwind CSS            | 4.3.5            | Estilos a partir de los tokens de color del diseño.                                | https://tailwindcss.com/docs         |
+| PostgreSQL              | 18               | Base de datos, con `DATE`, `ENUM`, `TIMESTAMPTZ`, restricciones e índices.         | https://www.postgresql.org/docs/     |
+| Prisma ORM              | 7.10.1           | Esquema tipado, migraciones versionadas y acceso a datos.                          | https://www.prisma.io/docs           |
+| node-postgres           | 8.23.1           | Controlador de PostgreSQL que usa Prisma.                                          | https://node-postgres.com/           |
+| Zod                     | 4.6.7            | Validación de variables de entorno, formularios y acciones.                        | https://zod.dev/                     |
+| NextAuth                | 4.24.15          | Inicio de sesión con Google y acceso de desarrollo, con sesiones JWT.              | https://next-auth.js.org/            |
+| Motion y Lenis          | 14.14.0 y 1.3.28 | Animaciones atadas al scroll, componentes vivos y scroll suave.                    | https://motion.dev/docs              |
+| Lucide                  | 1.77.0           | Íconos del menú y de los botones.                                                  | https://lucide.dev/                  |
+| date-fns y @date-fns/tz | 4.4.0 y 1.5.0    | Aritmética de fechas, semanas de lunes a domingo y la zona de Ecuador.             | https://date-fns.org/                |
+| Radix UI                | 1.8.1            | Paneles y diálogos accesibles: foco atrapado, Esc para cerrar, lector de pantalla. | https://www.radix-ui.com/            |
+| React Hook Form         | 7.92.0           | Formularios, validados con los mismos esquemas de Zod que las acciones.            | https://react-hook-form.com/         |
+| Playwright              | 1.65.1           | Pruebas de extremo a extremo con un navegador real.                                | https://playwright.dev/              |
+| Vitest                  | 5.1.0            | Pruebas unitarias y de integración.                                                | https://vitest.dev/                  |
+| ESLint                  | 10.15.0          | Análisis estático del código.                                                      | https://eslint.org/docs/latest/      |
+| Prettier                | 3.10.1           | Formato uniforme del código.                                                       | https://prettier.io/docs/            |
+| Husky y lint-staged     | 9.1.7 y 17.6.1   | Revisión automática antes de cada commit.                                          | https://typicode.github.io/husky/    |
+| Docker Compose          | 5                | PostgreSQL local, igual al de CI y producción.                                     | https://docs.docker.com/compose/     |
+| GitHub Actions          | —                | Integración continua en cada push.                                                 | https://docs.github.com/actions      |
 
 Las versiones son las estables vigentes al crear el proyecto. Tres decisiones merecen explicación:
 
@@ -470,10 +553,11 @@ la primera vez hay que descargar Chromium con `npx playwright install chromium`.
 | **Cuentas**               | `tests/calculos/cuentas.test.ts`             |      18 | El saldo de cada tipo de cuenta (la tarjeta como deuda), que una transferencia no cambie el total del dinero, el método de pago automático, el próximo pago de tarjeta y que el ajuste de cuadrar deje el saldo igual al real.                                                            |
 | **Recurrentes**           | `tests/calculos/recurrentes.test.ts`         |      16 | Que un recurrente del día 31 caiga el 30 de noviembre, que el 29 de febrero pase al 28, que no genere fuera de sus fechas ni en pausa, y que correr dos veces no repita nada.                                                                                                             |
 | **Listas de movimientos** | `tests/calculos/movimientos.test.ts`         |       6 | Los totales, la agrupación por día con su subtotal y el aviso de gasto inusual justo en su borde de 5 veces el promedio.                                                                                                                                                                  |
+| **Ahorro**                | `tests/calculos/ahorro.test.ts`              |       8 | La tasa de ahorro (incluido "Sin datos" sin ingresos), el recorte por categoría redondeado al centavo y la proyección con interés compuesto, incluida tasa cero.                                                                                                                          |
 | **Fase 4**                | `tests/integracion/fase4.test.ts`            |      17 | Contra la base real: una transferencia no cambia ingresos ni gastos; el cron dos veces, o dos a la vez, no duplica; el día 31 cae el 30; deshacer un borrado; filtros y totales; plantillas; cuadrar con ajuste; y que no se pueda apuntar a categorías o cuentas de otro usuario.        |
 | **Producción**            | `tests/produccion/acceso-desarrollo.test.ts` |       7 | Que en el build de producción el botón de desarrollo no aparezca y su ruta responda 404, aunque `ACCESO_DESARROLLO` valga `true`; que sin sesión `/` muestre la landing y el panel mande a `/ingresar`; y que el cron rechace a quien no trae `CRON_SECRET`.                              |
 | **Extremo a extremo**     | `e2e/registro.spec.ts`                       |       5 | Con un navegador real: un gasto se registra solo con teclado en menos de 10 segundos, Shift + Enter deja el panel abierto, Esc lo cierra, un monto inválido muestra su mensaje, borrar ofrece Deshacer y `/` enfoca el buscador.                                                          |
-| **Landing**               | `e2e/landing.spec.ts`                        |       5 | Que la landing diga qué es y su acción lleve a entrar, que con "reducir movimiento" se vean los tres actos, que los montos digan que son de ejemplo, que el primer Tab salte al contenido y que con sesión `/` lleve al panel.                                                            |
+| **Landing**               | `e2e/landing.spec.ts`                        |       7 | Que la landing diga qué es y lleve a entrar, la versión en inglés, que con "reducir movimiento" todo se vea, la etiqueta de datos de ejemplo, que el simulador calcule con la fórmula de la app, el salto al contenido y que con sesión lleve al panel.                                   |
 | **Total**                 |                                              | **243** |                                                                                                                                                                                                                                                                                           |
 
 ### Por qué importan las pruebas de integración

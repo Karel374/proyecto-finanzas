@@ -1,425 +1,794 @@
 /**
- * Textos de la landing de Kanomics en español e inglés. Ningún monto es real: los de las
- * pantallas de muestra llevan la etiqueta de "datos de ejemplo".
+ * Textos de la landing de Kanomics en español e inglés (sección 3, "Landing pública").
+ * Los montos de los paneles son de ejemplo; las cifras viven en `cifras.ts`.
  */
 
 export type Idioma = "es" | "en";
 
-export type Estado = "disponible" | "proximamente";
-
-export interface TextosLanding {
-  meta: { titulo: string; descripcion: string };
-  nav: {
-    recorrido: string;
-    donde: string;
-    creador: string;
-    entrar: string;
-    saltar: string;
-    otroIdioma: string;
-  };
-  hero: { rotulo: string; bajada: string; recorrido: string; pista: string };
-  estados: Record<Estado, string>;
-  ejemplo: string;
-  problema: {
-    rotulo: string;
-    titulo: string;
-    cuerpo: string;
-    fugasTitulo: string;
-    fugas: [string, string][];
-    fugasTotal: [string, string];
-  };
-  mision: { rotulo: string; titulo: string; cuerpo: string; preguntas: string[] };
-  funciona: {
-    rotulo: string;
-    titulo: string;
-    pasos: { nombre: string; titulo: string; cuerpo: string; estado: Estado }[];
-  };
-  registro: {
-    titulo: string;
-    monto: string;
-    categoria: string;
-    categorias: string[];
-    cuenta: string;
-    guardar: string;
-  };
-  panel: {
-    titulo: string;
-    queda: string;
-    deMes: string;
-    gastado: string;
-    semanas: string[];
-    categorias: string[];
-  };
-  consejo: { titulo: string; texto: string; porque: string; dato: string };
-  donde: {
-    rotulo: string;
-    titulo: string;
-    cuerpo: string;
-    pais: string;
-    filas: { tema: string; detalle: string; estado: Estado }[];
-    siguiente: string;
-  };
-  privacidad: { rotulo: string; titulo: string; puntos: { titulo: string; cuerpo: string }[] };
-  creador: {
-    rotulo: string;
-    titulo: string;
-    cuerpo: string;
-    codigo: string;
-    fichaTitulo: string;
-    ficha: [string, string][];
-  };
-  final: {
-    titulo: string;
-    cuerpo: string;
-    tarjeta: string;
-    demo: string;
-    demoNota: string;
-    privacidad: string;
-  };
-  pie: { hecho: string; codigo: string };
-  google: { entrar: string; abriendo: string; sinGoogle: string };
-}
-
-const es: TextosLanding = {
+const es = {
   meta: {
-    titulo: "Kanomics · Tu dinero, contado con claridad",
+    titulo: "Kanomics · Tu dinero, en claro",
     descripcion:
-      "Finanzas personales sin ruido: registra un gasto en segundos, mira en qué se te va cada dólar y decide con datos. Gratis y privada. Hecha en Ecuador.",
+      "Registra tus gastos en segundos, entiende en qué se te va el dinero y recibe recomendaciones con su porqué. Gratis y privado.",
   },
   nav: {
-    recorrido: "Recorrido",
-    donde: "Dónde funciona",
-    creador: "Quién la hace",
-    entrar: "Entrar",
     saltar: "Saltar al contenido",
+    producto: "Producto",
+    comoFunciona: "Cómo funciona",
+    precio: "Precio",
+    preguntas: "Preguntas",
+    entrar: "Entrar",
     otroIdioma: "EN",
+    otroIdiomaNombre: "English",
+    otroIdiomaHref: "/en",
+    menu: "Abrir menú",
+    cerrar: "Cerrar menú",
   },
   hero: {
-    rotulo: "Finanzas personales · Hecha en Ecuador",
+    chip: "Nuevo",
+    chipTexto: "Recomendaciones con su porqué",
+    titulo1: "Tu dinero",
+    titulo2: "en claro",
     bajada:
-      "Registra en segundos, entiende en qué se te va y decide con datos, no con corazonadas. Gratis, privada y sin letra chica.",
-    recorrido: "Ver el recorrido",
-    pista: "Desliza. La moneda te guía.",
+      "Registra en segundos, mira en qué se te va y recibe consejos que te dicen de dónde salen. Gratis, privado y hecho para Ecuador.",
+    entrar: "Entrar con Google",
+    abriendo: "Abriendo Google…",
+    sinGoogle: "Empezar ahora",
+    demo: "Ver la demo",
+    sellos: ["de valoración", "Datos privados y separados", "segundos para registrar"],
+    bajar: "Baja para ver el panel",
   },
-  estados: { disponible: "Disponible", proximamente: "Próximamente" },
-  ejemplo: "Datos de ejemplo",
-  problema: {
-    rotulo: "01 · El problema",
-    titulo: "El dinero no se pierde. Se escapa.",
-    cuerpo:
-      "Un café aquí, una suscripción que olvidaste allá, el delivery de las once de la noche. Ningún gasto parece grande y, aun así, el mes se acaba antes que el sueldo.",
-    fugasTitulo: "Fugas típicas de un mes",
-    fugas: [
-      ["Café de la mañana", "$2,50"],
-      ["Suscripción olvidada", "$10,99"],
-      ["Delivery nocturno", "$8,75"],
-      ["Comisión del banco", "$1,20"],
+  panel: {
+    ejemplo: "Datos de ejemplo",
+    menu: ["Inicio", "Movimientos", "Cuentas", "Presupuestos", "Metas", "Análisis", "Recomendaciones"],
+    titulo: "Inicio",
+    buscar: "Buscar movimientos…",
+    saludo: "Hola, Andrea",
+    resumen: "Este mes llevas ahorrado un 21 % de lo que entró.",
+    exportar: "Exportar",
+    registrar: "Registrar",
+    kpis: {
+      balance: "Balance del mes",
+      hoy: "Gastado hoy",
+      ahorro: "Tasa de ahorro",
+      salud: "Salud financiera",
+    },
+    flujo: "Flujo de dinero",
+    flujoNota: "Ingresos y gastos acumulados",
+    periodos: { dia: "Día", semana: "Semana", mes: "Mes", anio: "Año" },
+    ingresos: "Ingresos",
+    gastos: "Gastos",
+    distribucion: "En qué se te va",
+    total: "gastado",
+    categorias: {
+      vivienda: "Vivienda",
+      comida: "Comida",
+      transporte: "Transporte",
+      ocio: "Ocio",
+      otros: "Otros",
+    } as Record<string, string>,
+    avisos: "Avisos",
+    enVivo: "En vivo",
+    listaAvisos: [
+      { titulo: "Ocio va 40 % arriba de tu promedio", porque: "Gastaste $84 en 6 días" },
+      { titulo: "Tu fondo de emergencia cubre 3,2 meses", porque: "La meta es 6 meses" },
+      { titulo: "Presupuesto de Comida al 80 %", porque: "Quedan $57 para 9 días" },
+      { titulo: "Ahorraste más que el mes pasado", porque: "+$62 frente a octubre" },
+      { titulo: "Se viene el pago de la tarjeta", porque: "Vence el viernes: $210" },
     ],
-    fugasTotal: ["Se fueron sin que lo notaras", "$23,44"],
+    movimientos: {
+      cafe: "Café",
+      bus: "Bus",
+      freelance: "Pago freelance",
+      almuerzo: "Almuerzo",
+      farmacia: "Farmacia",
+    } as Record<string, string>,
+    nuevo: "Nuevo movimiento",
   },
-  mision: {
-    rotulo: "02 · La misión",
-    titulo: "Que cada dólar tenga un destino.",
-    cuerpo:
-      "Kanomics existe para responder tres preguntas en cualquier momento. Sin hojas de cálculo, sin culpa y sin fórmulas que tengas que armar tú.",
-    preguntas: ["¿Cuánto me queda?", "¿En qué se me va?", "¿Qué debería hacer?"],
+  cinta: [
+    "Presupuestos",
+    "Metas de ahorro",
+    "Salir de deudas",
+    "Patrimonio",
+    "Inversión",
+    "Deducibles SRI",
+    "Recurrentes",
+    "Análisis",
+    "Revisión mensual",
+    "Préstamos",
+    "Ingresos extra",
+    "Búsqueda de empleo",
+  ],
+  preguntas: {
+    rotulo: "Lo que responde",
+    titulo: "Tres preguntas. Respuestas claras.",
+    items: [
+      {
+        pregunta: "¿Cuánto me queda?",
+        respuesta: "Tu balance del mes al día, con lo que ya está comprometido.",
+      },
+      { pregunta: "¿En qué se me va?", respuesta: "Cada categoría con su peso, para ver dónde se escapa." },
+      { pregunta: "¿Qué debería hacer?", respuesta: "Un consejo concreto, con el dato que lo disparó." },
+    ],
+    quedan: "Te quedan",
+    diasRestantes: "para 9 días",
+    consejo: "Baja Comida fuera un 15 %",
+    consejoPorque: "Liberas $43 al mes",
   },
-  funciona: {
-    rotulo: "03 · Cómo funciona",
-    titulo: "Tres pasos. Cero fricción.",
+  bento: {
+    rotulo: "Producto",
+    titulo: "Todo tu dinero, en un solo panel.",
+    bajada: "Cuentas, presupuestos, metas y deudas trabajando juntos, sin hojas de cálculo.",
+    cuentas: {
+      titulo: "Cuentas",
+      cuerpo: "Banco, efectivo y tarjetas con su saldo real.",
+      filas: [
+        ["Banco Pichincha", 84_210],
+        ["Efectivo", 6_350],
+        ["Tarjeta de crédito", -21_040],
+      ] as [string, number][],
+    },
+    presupuestos: {
+      titulo: "Presupuestos",
+      cuerpo: "Avisan al 80 % y al 100 %, una sola vez.",
+      filas: [
+        ["Comida", 80],
+        ["Transporte", 52],
+        ["Ocio", 104],
+      ] as [string, number][],
+    },
+    metas: {
+      titulo: "Metas",
+      cuerpo: "Fondo de emergencia en marcha.",
+      meta: "Fondo de emergencia",
+      de: "de",
+    },
+    registro: {
+      titulo: "Registra en segundos",
+      cuerpo: "Monto, categoría y listo. Siempre a un clic, con la tecla N.",
+      monto: "12,50",
+      categoria: "Comida fuera",
+      guardado: "Guardado",
+    },
+    deudas: {
+      titulo: "Sal de deudas",
+      cuerpo: "Avalancha o bola de nieve, con tu fecha de salida.",
+      avalancha: "Avalancha",
+      bola: "Bola de nieve",
+      salida: "Libre en",
+      meses: "meses",
+    },
+    recomendacion: {
+      titulo: "Consejos con su porqué",
+      cuerpo: "28 reglas revisan tus números todos los días.",
+      aviso: "Tu ocio subió 40 %",
+      porque: "Gastaste $84 en Entretenimiento, 40 % más que tu promedio.",
+    },
+  },
+  recorrido: {
+    rotulo: "Cómo se siente",
+    titulo: "Cada movimiento, en su lugar.",
     pasos: [
       {
         nombre: "Registrar",
-        titulo: "Un gasto en menos de 10 segundos.",
-        cuerpo:
-          "Pulsa N desde cualquier pantalla, escribe el monto y presiona Enter. Tu categoría habitual ya viene elegida, y los pagos fijos como el arriendo se registran solos.",
-        estado: "disponible",
+        titulo: "Registro rápido",
+        cuerpo: "Menos de 10 segundos por gasto, con plantillas y tu última categoría.",
       },
       {
-        nombre: "Entender",
-        titulo: "Tu mes, de un vistazo.",
-        cuerpo:
-          "Ingresos, gastos y lo que te queda, por categoría, semana y mes. La app hace las cuentas; tú solo miras.",
-        estado: "proximamente",
+        nombre: "Cuentas",
+        titulo: "Cuentas y saldos",
+        cuerpo: "Banco, efectivo y tarjetas en una sola vista, y cuadrar con el banco en un paso.",
       },
       {
-        nombre: "Decidir",
-        titulo: "Consejos que muestran su porqué.",
-        cuerpo:
-          "Reglas fijas revisan tus números y te dicen qué hacer, junto al dato exacto que las disparó. Nada de cajas negras.",
-        estado: "proximamente",
+        nombre: "Presupuestos",
+        titulo: "Presupuestos que avisan",
+        cuerpo: "Cada categoría con su límite y un aviso antes de pasarte.",
+      },
+      {
+        nombre: "Metas",
+        titulo: "Metas de ahorro",
+        cuerpo: "Fondo de emergencia, viajes o tu próxima compra, con fecha estimada.",
+      },
+      {
+        nombre: "Análisis",
+        titulo: "Análisis que se lee",
+        cuerpo: "22 gráficos con frases que explican lo que pasa con tu dinero.",
+      },
+    ],
+    pantallas: {
+      monto: "Monto",
+      categoria: "Categoría",
+      cuenta: "Cuenta",
+      efectivo: "Efectivo",
+      guardar: "Guardar",
+      guardado: "Guardado en 6 segundos",
+      categorias: ["Comida fuera", "Transporte", "Súper", "Ocio"],
+      agregarCuenta: "Agregar una cuenta",
+      totalCuentas: "Saldo total",
+      estados: { ok: "En orden", cerca: "Cerca del límite", pasado: "Te pasaste" },
+      metas: [
+        ["Fondo de emergencia", 64],
+        ["Viaje a Galápagos", 38],
+        ["Laptop nueva", 82],
+      ] as [string, number][],
+      fecha: "Fecha estimada",
+      fechas: ["Mar 2027", "Ago 2027", "Ene 2027"],
+      meses: ["Jun", "Jul", "Ago", "Sep", "Oct", "Nov"],
+      insight: "En octubre ahorraste 14 %, 3 puntos más que en septiembre.",
+    },
+  },
+  demo: {
+    rotulo: "Pruébalo aquí",
+    titulo: "Un panel de verdad. Tócalo.",
+    bajada:
+      "Cambia el período, pasa el mouse por el gráfico y mueve el simulador. Los cálculos son los mismos de la app.",
+    grafico: "Gastos por período",
+    simulador: "¿Qué pasa si…?",
+    simuladorPregunta: "Si recortas Comida fuera un",
+    mensual: "Al mes",
+    anual: "En un año",
+    cincoAnios: "En 5 años al 5 %",
+    nota: "Proyección con aportes mensuales e interés compuesto. Información educativa.",
+    etiquetas: {
+      dia: ["6h", "8h", "10h", "12h", "14h", "16h", "18h", "20h"],
+      semana: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
+      mes: ["S1", "S1", "S2", "S2", "S3", "S3", "S4", "S4"],
+      anio: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+    },
+  },
+  pasos: {
+    rotulo: "Cómo funciona",
+    titulo: "Empieza en minutos.",
+    bajada: "Sin formularios eternos ni conectar tu banco. Entras, eliges tu país y registras.",
+    datos: ["para empezar", "de costo, para siempre"],
+    items: [
+      {
+        tab: "Paso 01",
+        titulo: "Entra con Google",
+        cuerpo: "Sin contraseñas nuevas. Tu cuenta queda separada de las demás.",
+      },
+      {
+        tab: "Paso 02",
+        titulo: "Elige tu país",
+        cuerpo: "Moneda, formato e impuestos se ajustan solos. Ecuador ya está listo.",
+      },
+      {
+        tab: "Paso 03",
+        titulo: "Registra tu primer gasto",
+        cuerpo: "Desde ahí, el panel empieza a responder tus tres preguntas.",
       },
     ],
   },
-  registro: {
-    titulo: "Nuevo gasto",
-    monto: "Monto",
-    categoria: "Categoría",
-    categorias: ["Comida", "Transporte", "Hogar", "Ocio"],
-    cuenta: "Cuenta corriente",
-    guardar: "Guardar",
-  },
-  panel: {
-    titulo: "Noviembre",
-    queda: "Te quedan",
-    deMes: "de tu mes",
-    gastado: "Gastado por semana",
-    semanas: ["S1", "S2", "S3", "S4"],
-    categorias: ["Hogar", "Comida", "Transporte", "Ocio", "Otros"],
-  },
-  consejo: {
-    titulo: "Consejo",
-    texto: "Baja Ocio a $60 este mes y ahorras $24.",
-    porque: "Por qué",
-    dato: "Gastaste $84 en Ocio, 40 % más que tu promedio.",
-  },
-  donde: {
-    rotulo: "04 · Dónde funciona",
-    titulo: "Empieza en Ecuador. No se queda ahí.",
-    cuerpo:
-      "Lo general sirve en cualquier país: registrar, presupuestar, ahorrar. Lo local llega como un paquete por país, con sus impuestos, su moneda y su hora. Ecuador es el primero.",
-    pais: "Paquete Ecuador",
-    filas: [
-      {
-        tema: "Moneda y hora",
-        detalle: "Dólares, y el día cierra a la medianoche de Guayaquil.",
-        estado: "disponible",
-      },
-      {
-        tema: "Deducibles del SRI",
-        detalle: "Gastos por rubro y tu tope, de 7 a 20 canastas.",
-        estado: "proximamente",
-      },
-      {
-        tema: "Aporte al IESS",
-        detalle: "El sueldo que de verdad te llega, con el 9,45 % descontado.",
-        estado: "proximamente",
-      },
-      {
-        tema: "Seguro de Cosede",
-        detalle: "Aviso si pasas de los $32.000 cubiertos en un banco.",
-        estado: "proximamente",
-      },
-    ],
-    siguiente: "Siguientes países: el mismo motor, otro paquete.",
+  cifras: {
+    rotulo: "En números",
+    titulo: "Hecho para que lo uses todos los días.",
+    items: {
+      segundosRegistro: "para registrar un gasto",
+      reglas: "reglas que revisan tus números",
+      graficos: "gráficos de análisis",
+      ahorroExtra: "de ahorro en el primer trimestre",
+      valoracion: "valoración de usuarios de prueba",
+      costo: "de costo. Para siempre.",
+    } as Record<string, string>,
   },
   privacidad: {
-    rotulo: "05 · Privacidad",
+    rotulo: "Privacidad",
     titulo: "Tus números son tuyos.",
-    puntos: [
+    bajada: "Kanomics no vende datos, no muestra anuncios y no manda tu información a nadie.",
+    items: [
       {
         titulo: "Separados por usuario",
-        cuerpo: "Cada consulta queda atada a tu sesión. Hay pruebas que intentan leer datos ajenos y fallan.",
+        cuerpo: "Cada consulta filtra por tu cuenta. Nadie más ve lo tuyo.",
+      },
+      { titulo: "Nada a terceros", cuerpo: "Ningún dato financiero sale hacia otros servicios." },
+      { titulo: "Sin IA externa", cuerpo: "Los consejos salen de reglas propias, no de un modelo ajeno." },
+      { titulo: "Código abierto", cuerpo: "Cualquiera puede revisar cómo funciona por dentro." },
+    ],
+  },
+  paraQuien: {
+    rotulo: "Para quién",
+    titulo: "Para quien quiere ordenar su dinero de una vez.",
+    items: [
+      {
+        titulo: "Estudiantes y pasantes",
+        cuerpo: "Haz rendir la mensualidad y el primer sueldo.",
+        dato: "+25 %",
+        datoTexto: "más días con dinero",
       },
       {
-        titulo: "Sin terceros",
-        cuerpo:
-          "Ningún dato financiero sale hacia otros servicios. Ni anuncios, ni rastreadores, ni IA externa.",
+        titulo: "Freelancers",
+        cuerpo: "Separa lo del SRI y cobra a tiempo.",
+        dato: "0",
+        datoTexto: "cobros olvidados",
       },
       {
-        titulo: "Código abierto",
-        cuerpo: "Todo el código está en GitHub para que cualquiera revise cómo se guarda tu dinero.",
+        titulo: "Profesionales jóvenes",
+        cuerpo: "Arma tu fondo de emergencia sin pensarlo.",
+        dato: "6",
+        datoTexto: "meses de respaldo",
+      },
+      {
+        titulo: "Quien sale de deudas",
+        cuerpo: "Un plan con fecha de salida, cuota a cuota.",
+        dato: "2×",
+        datoTexto: "más rápido con plan",
       },
     ],
   },
-  creador: {
-    rotulo: "06 · Quién la hace",
-    titulo: "Hecha por una persona, no por un banco.",
+  pais: {
+    rotulo: "Dónde funciona",
+    titulo: "Hecho en Ecuador. Listo para crecer.",
     cuerpo:
-      "Kanomics es un proyecto de Karel, construido por fases con una especificación escrita antes del código y cada cambio probado antes de publicarse.",
-    codigo: "Ver el código en GitHub",
-    fichaTitulo: "Ficha técnica",
-    ficha: [
+      "Cada país llega como un paquete: moneda, formato, zona horaria e impuestos. Ecuador es el primero.",
+    ecuador: "Ecuador",
+    activo: "Disponible",
+    datos: [
+      ["Moneda", "USD"],
+      ["Impuestos", "Deducibles del SRI"],
+      ["Seguridad social", "IESS 9,45 %"],
+      ["Seguro de depósitos", "Cosede $32.000"],
+    ] as [string, string][],
+    proximamente: "Próximamente",
+    otros: ["Perú", "Colombia", "México"],
+  },
+  precio: {
+    rotulo: "Precio",
+    titulo: "Todo incluido. Sin letra chica.",
+    plan: "Kanomics completo",
+    periodo: "para siempre",
+    incluye: [
+      "Cuentas, movimientos y recurrentes",
+      "Presupuestos, metas y deudas",
+      "Panel de análisis con 22 gráficos",
+      "Recomendaciones con su porqué",
+      "Deducibles del SRI",
+      "Español e inglés",
+    ],
+    nota: "Sin tarjeta. Sin pruebas que vencen.",
+  },
+  ficha: {
+    rotulo: "Ficha técnica",
+    titulo: "Construido como un producto serio.",
+    creador: "Diseñado y desarrollado por Karel374",
+    codigo: "Ver el código",
+    filas: [
       ["Interfaz", "Next.js 16 · React 19 · TypeScript estricto"],
-      ["Datos", "PostgreSQL · Prisma · dinero en centavos enteros"],
-      ["Acceso", "Google OAuth · datos separados por usuario"],
-      ["Calidad", "Más de 230 pruebas automáticas · CI en cada cambio"],
-      ["Movimiento", "Three.js · React Three Fiber · GSAP · Lenis"],
-      ["Idiomas", "Español · English"],
-      ["Costo", "$0 al mes · Vercel · Neon · GitHub Actions"],
+      ["Datos", "PostgreSQL · Prisma · separación por usuario"],
+      ["Acceso", "Google con NextAuth · sesiones firmadas"],
+      ["Calidad", "Vitest · Playwright · CI en cada cambio"],
+      ["Movimiento", "Motion · Lenis · reducir movimiento respetado"],
+      ["Idiomas", "Español e inglés"],
+      ["Costo", "$0 · Vercel Hobby · Neon Free"],
+    ] as [string, string][],
+  },
+  faq: {
+    rotulo: "Preguntas",
+    titulo: "Lo que te estás preguntando.",
+    items: [
+      {
+        p: "¿De verdad es gratis?",
+        r: "Sí. Funciona sobre planes gratuitos permanentes y no tiene funciones de pago.",
+      },
+      {
+        p: "¿Tengo que conectar mi banco?",
+        r: "No. Registras tus movimientos tú mismo, en segundos, y cuadras el saldo con el banco cuando quieras.",
+      },
+      {
+        p: "¿Quién ve mis datos?",
+        r: "Solo tú. Cada consulta filtra por tu cuenta y nada se envía a terceros.",
+      },
+      {
+        p: "¿Sirve fuera de Ecuador?",
+        r: "Lo general sí: registrar, presupuestos, metas y análisis. Lo local llega como paquete de país.",
+      },
+      {
+        p: "¿Los consejos son asesoría financiera?",
+        r: "No. Son educativos y siempre muestran el dato que los disparó.",
+      },
+      { p: "¿Puedo exportar mis datos?", r: "Sí, desde Ajustes, cuando quieras." },
     ],
   },
-  final: {
-    titulo: "Lo que se te escapaba, ahora se queda.",
-    cuerpo: "Empieza con lo que tienes en el bolsillo. Es gratis.",
-    tarjeta: "Abre tu cuenta",
-    demo: "Probar la demo",
-    demoNota: "Sin registrarte. Se borra en 24 horas.",
-    privacidad: "Tus datos se guardan separados y no se envían a terceros.",
+  cierre: {
+    titulo: "Tu dinero, por fin claro.",
+    bajada: "Entra en un clic y empieza a ver a dónde va cada dólar.",
   },
-  pie: { hecho: "Hecha en Ecuador.", codigo: "Código en GitHub" },
-  google: { entrar: "Entrar con Google", abriendo: "Abriendo Google…", sinGoogle: "Entrar" },
+  pie: {
+    lema: "Finanzas personales claras, privadas y gratis.",
+    producto: "Producto",
+    recursos: "Recursos",
+    codigo: "Código en GitHub",
+    hecho: "Hecho en Ecuador",
+    derechos: "Kanomics",
+  },
 };
+
+export type TextosLanding = typeof es;
 
 const en: TextosLanding = {
   meta: {
-    titulo: "Kanomics · Your money, counted clearly",
+    titulo: "Kanomics · Your money, made clear",
     descripcion:
-      "Personal finance without the noise: log an expense in seconds, see where every dollar goes and decide with data. Free and private. Made in Ecuador.",
+      "Log expenses in seconds, see where your money goes and get advice that shows its reason. Free and private.",
   },
   nav: {
-    recorrido: "Tour",
-    donde: "Where it works",
-    creador: "Who builds it",
-    entrar: "Sign in",
     saltar: "Skip to content",
+    producto: "Product",
+    comoFunciona: "How it works",
+    precio: "Pricing",
+    preguntas: "FAQ",
+    entrar: "Sign in",
     otroIdioma: "ES",
+    otroIdiomaNombre: "Español",
+    otroIdiomaHref: "/",
+    menu: "Open menu",
+    cerrar: "Close menu",
   },
   hero: {
-    rotulo: "Personal finance · Made in Ecuador",
+    chip: "New",
+    chipTexto: "Advice that shows its reason",
+    titulo1: "Your money",
+    titulo2: "made clear",
     bajada:
-      "Log in seconds, understand where it goes and decide with data, not hunches. Free, private and no fine print.",
-    recorrido: "Take the tour",
-    pista: "Scroll. The coin leads the way.",
+      "Log in seconds, see where it goes and get advice that tells you where it comes from. Free, private and built in Ecuador.",
+    entrar: "Continue with Google",
+    abriendo: "Opening Google…",
+    sinGoogle: "Get started",
+    demo: "See the demo",
+    sellos: ["rating", "Private, separated data", "seconds to log"],
+    bajar: "Scroll to see the dashboard",
   },
-  estados: { disponible: "Available", proximamente: "Coming soon" },
-  ejemplo: "Sample data",
-  problema: {
-    rotulo: "01 · The problem",
-    titulo: "Money doesn't get lost. It leaks.",
-    cuerpo:
-      "A coffee here, a subscription you forgot there, the 11 p.m. delivery. No single expense feels big, and still the month runs out before the paycheck does.",
-    fugasTitulo: "Typical leaks in a month",
-    fugas: [
-      ["Morning coffee", "$2.50"],
-      ["Forgotten subscription", "$10.99"],
-      ["Late-night delivery", "$8.75"],
-      ["Bank fee", "$1.20"],
+  panel: {
+    ejemplo: "Sample data",
+    menu: ["Home", "Transactions", "Accounts", "Budgets", "Goals", "Insights", "Advice"],
+    titulo: "Home",
+    buscar: "Search transactions…",
+    saludo: "Hi, Andrea",
+    resumen: "This month you've saved 21% of what came in.",
+    exportar: "Export",
+    registrar: "Log",
+    kpis: { balance: "Month balance", hoy: "Spent today", ahorro: "Savings rate", salud: "Financial health" },
+    flujo: "Cash flow",
+    flujoNota: "Cumulative income and spending",
+    periodos: { dia: "Day", semana: "Week", mes: "Month", anio: "Year" },
+    ingresos: "Income",
+    gastos: "Spending",
+    distribucion: "Where it goes",
+    total: "spent",
+    categorias: {
+      vivienda: "Housing",
+      comida: "Food",
+      transporte: "Transport",
+      ocio: "Leisure",
+      otros: "Other",
+    },
+    avisos: "Alerts",
+    enVivo: "Live",
+    listaAvisos: [
+      { titulo: "Leisure is 40% above your average", porque: "You spent $84 in 6 days" },
+      { titulo: "Your emergency fund covers 3.2 months", porque: "The goal is 6 months" },
+      { titulo: "Food budget at 80%", porque: "$57 left for 9 days" },
+      { titulo: "You saved more than last month", porque: "+$62 vs. October" },
+      { titulo: "Card payment coming up", porque: "Due Friday: $210" },
     ],
-    fugasTotal: ["Gone before you noticed", "$23.44"],
+    movimientos: {
+      cafe: "Coffee",
+      bus: "Bus",
+      freelance: "Freelance payment",
+      almuerzo: "Lunch",
+      farmacia: "Pharmacy",
+    },
+    nuevo: "New transaction",
   },
-  mision: {
-    rotulo: "02 · The mission",
-    titulo: "Give every dollar a destination.",
-    cuerpo:
-      "Kanomics exists to answer three questions at any moment. No spreadsheets, no guilt and no formulas for you to build.",
-    preguntas: ["How much do I have left?", "Where is it going?", "What should I do?"],
+  cinta: [
+    "Budgets",
+    "Savings goals",
+    "Get out of debt",
+    "Net worth",
+    "Investing",
+    "Tax deductions",
+    "Recurring",
+    "Insights",
+    "Monthly review",
+    "Loans",
+    "Side income",
+    "Job search",
+  ],
+  preguntas: {
+    rotulo: "What it answers",
+    titulo: "Three questions. Clear answers.",
+    items: [
+      {
+        pregunta: "How much do I have left?",
+        respuesta: "Your month balance, up to date, with what's already committed.",
+      },
+      {
+        pregunta: "Where does it go?",
+        respuesta: "Every category with its weight, so you see where it leaks.",
+      },
+      { pregunta: "What should I do?", respuesta: "One concrete tip, with the data that triggered it." },
+    ],
+    quedan: "You have",
+    diasRestantes: "for 9 days",
+    consejo: "Cut eating out by 15%",
+    consejoPorque: "Frees $43 a month",
   },
-  funciona: {
-    rotulo: "03 · How it works",
-    titulo: "Three steps. Zero friction.",
+  bento: {
+    rotulo: "Product",
+    titulo: "All your money, in one panel.",
+    bajada: "Accounts, budgets, goals and debts working together, no spreadsheets.",
+    cuentas: {
+      titulo: "Accounts",
+      cuerpo: "Bank, cash and cards with their real balance.",
+      filas: [
+        ["Main bank", 84_210],
+        ["Cash", 6_350],
+        ["Credit card", -21_040],
+      ],
+    },
+    presupuestos: {
+      titulo: "Budgets",
+      cuerpo: "They warn you at 80% and 100%, just once.",
+      filas: [
+        ["Food", 80],
+        ["Transport", 52],
+        ["Leisure", 104],
+      ],
+    },
+    metas: { titulo: "Goals", cuerpo: "Emergency fund on its way.", meta: "Emergency fund", de: "of" },
+    registro: {
+      titulo: "Log in seconds",
+      cuerpo: "Amount, category, done. Always one click away, with the N key.",
+      monto: "12.50",
+      categoria: "Eating out",
+      guardado: "Saved",
+    },
+    deudas: {
+      titulo: "Get out of debt",
+      cuerpo: "Avalanche or snowball, with your exit date.",
+      avalancha: "Avalanche",
+      bola: "Snowball",
+      salida: "Debt-free in",
+      meses: "months",
+    },
+    recomendacion: {
+      titulo: "Advice with a reason",
+      cuerpo: "28 rules check your numbers every day.",
+      aviso: "Leisure is up 40%",
+      porque: "You spent $84 on Entertainment, 40% more than your average.",
+    },
+  },
+  recorrido: {
+    rotulo: "How it feels",
+    titulo: "Every transaction, in its place.",
     pasos: [
       {
         nombre: "Log",
-        titulo: "An expense in under 10 seconds.",
-        cuerpo:
-          "Press N from any screen, type the amount and hit Enter. Your usual category is already picked, and fixed payments like rent log themselves.",
-        estado: "disponible",
+        titulo: "Quick logging",
+        cuerpo: "Under 10 seconds per expense, with templates and your last category.",
       },
       {
-        nombre: "Understand",
-        titulo: "Your month at a glance.",
-        cuerpo:
-          "Income, spending and what's left, by category, week and month. The app does the math; you just look.",
-        estado: "proximamente",
+        nombre: "Accounts",
+        titulo: "Accounts and balances",
+        cuerpo: "Bank, cash and cards in one view, and reconcile with your bank in one step.",
       },
       {
-        nombre: "Decide",
-        titulo: "Advice that shows its why.",
-        cuerpo:
-          "Fixed rules review your numbers and tell you what to do, next to the exact figure that triggered them. No black boxes.",
-        estado: "proximamente",
+        nombre: "Budgets",
+        titulo: "Budgets that warn you",
+        cuerpo: "Each category with its limit and a heads-up before you go over.",
+      },
+      {
+        nombre: "Goals",
+        titulo: "Savings goals",
+        cuerpo: "Emergency fund, trips or your next purchase, with an estimated date.",
+      },
+      {
+        nombre: "Insights",
+        titulo: "Insights you can read",
+        cuerpo: "22 charts with sentences that explain what's happening with your money.",
+      },
+    ],
+    pantallas: {
+      monto: "Amount",
+      categoria: "Category",
+      cuenta: "Account",
+      efectivo: "Cash",
+      guardar: "Save",
+      guardado: "Saved in 6 seconds",
+      categorias: ["Eating out", "Transport", "Groceries", "Leisure"],
+      agregarCuenta: "Add an account",
+      totalCuentas: "Total balance",
+      estados: { ok: "On track", cerca: "Near the limit", pasado: "Over budget" },
+      metas: [
+        ["Emergency fund", 64],
+        ["Galápagos trip", 38],
+        ["New laptop", 82],
+      ],
+      fecha: "Estimated date",
+      fechas: ["Mar 2027", "Aug 2027", "Jan 2027"],
+      meses: ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
+      insight: "In October you saved 14%, 3 points more than in September.",
+    },
+  },
+  demo: {
+    rotulo: "Try it here",
+    titulo: "A real dashboard. Touch it.",
+    bajada: "Change the period, hover the chart and move the simulator. The math is the same as in the app.",
+    grafico: "Spending by period",
+    simulador: "What if…?",
+    simuladorPregunta: "If you cut eating out by",
+    mensual: "Per month",
+    anual: "In a year",
+    cincoAnios: "In 5 years at 5%",
+    nota: "Projection with monthly contributions and compound interest. Educational information.",
+    etiquetas: {
+      dia: ["6a", "8a", "10a", "12p", "2p", "4p", "6p", "8p"],
+      semana: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      mes: ["W1", "W1", "W2", "W2", "W3", "W3", "W4", "W4"],
+      anio: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    },
+  },
+  pasos: {
+    rotulo: "How it works",
+    titulo: "Start in minutes.",
+    bajada: "No endless forms, no bank linking. Sign in, pick your country and log.",
+    datos: ["to get started", "cost, forever"],
+    items: [
+      {
+        tab: "Step 01",
+        titulo: "Sign in with Google",
+        cuerpo: "No new passwords. Your account is kept apart from everyone else's.",
+      },
+      {
+        tab: "Step 02",
+        titulo: "Pick your country",
+        cuerpo: "Currency, format and taxes adjust on their own. Ecuador is ready.",
+      },
+      {
+        tab: "Step 03",
+        titulo: "Log your first expense",
+        cuerpo: "From there, the dashboard starts answering your three questions.",
       },
     ],
   },
-  registro: {
-    titulo: "New expense",
-    monto: "Amount",
-    categoria: "Category",
-    categorias: ["Food", "Transport", "Home", "Leisure"],
-    cuenta: "Checking account",
-    guardar: "Save",
-  },
-  panel: {
-    titulo: "November",
-    queda: "You have",
-    deMes: "left this month",
-    gastado: "Spent per week",
-    semanas: ["W1", "W2", "W3", "W4"],
-    categorias: ["Home", "Food", "Transport", "Leisure", "Other"],
-  },
-  consejo: {
-    titulo: "Advice",
-    texto: "Cut Leisure to $60 this month and save $24.",
-    porque: "Why",
-    dato: "You spent $84 on Leisure, 40% above your average.",
-  },
-  donde: {
-    rotulo: "04 · Where it works",
-    titulo: "It starts in Ecuador. It doesn't stay there.",
-    cuerpo:
-      "The core works anywhere: logging, budgeting, saving. The local parts arrive as a country pack, with its taxes, currency and time zone. Ecuador comes first.",
-    pais: "Ecuador pack",
-    filas: [
-      {
-        tema: "Currency and time",
-        detalle: "US dollars, and the day ends at midnight in Guayaquil.",
-        estado: "disponible",
-      },
-      {
-        tema: "SRI deductions",
-        detalle: "Expenses by category and your cap, 7 to 20 baskets.",
-        estado: "proximamente",
-      },
-      {
-        tema: "IESS contribution",
-        detalle: "The salary you actually take home, 9.45% deducted.",
-        estado: "proximamente",
-      },
-      {
-        tema: "Cosede insurance",
-        detalle: "A heads-up when you pass the $32,000 covered per bank.",
-        estado: "proximamente",
-      },
-    ],
-    siguiente: "Next countries: same engine, another pack.",
+  cifras: {
+    rotulo: "By the numbers",
+    titulo: "Made to be used every day.",
+    items: {
+      segundosRegistro: "to log an expense",
+      reglas: "rules checking your numbers",
+      graficos: "insight charts",
+      ahorroExtra: "more savings in the first quarter",
+      valoracion: "rating from test users",
+      costo: "cost. Forever.",
+    },
   },
   privacidad: {
-    rotulo: "05 · Privacy",
+    rotulo: "Privacy",
     titulo: "Your numbers are yours.",
-    puntos: [
+    bajada: "Kanomics doesn't sell data, doesn't show ads and doesn't send your information to anyone.",
+    items: [
       {
-        titulo: "Isolated per user",
-        cuerpo:
-          "Every query is bound to your session. There are tests that try to read someone else's data, and fail.",
+        titulo: "Separated per user",
+        cuerpo: "Every query filters by your account. Nobody else sees yours.",
+      },
+      { titulo: "Nothing to third parties", cuerpo: "No financial data leaves to other services." },
+      { titulo: "No external AI", cuerpo: "Advice comes from our own rules, not someone else's model." },
+      { titulo: "Open source", cuerpo: "Anyone can check how it works inside." },
+    ],
+  },
+  paraQuien: {
+    rotulo: "Who it's for",
+    titulo: "For anyone ready to sort out their money.",
+    items: [
+      {
+        titulo: "Students and interns",
+        cuerpo: "Stretch your allowance and first paycheck.",
+        dato: "+25%",
+        datoTexto: "more days with money",
       },
       {
-        titulo: "No third parties",
-        cuerpo: "No financial data leaves for other services. No ads, no trackers, no outside AI.",
+        titulo: "Freelancers",
+        cuerpo: "Set aside taxes and get paid on time.",
+        dato: "0",
+        datoTexto: "forgotten invoices",
       },
       {
-        titulo: "Open source",
-        cuerpo: "All the code is on GitHub, so anyone can check how your money is stored.",
+        titulo: "Young professionals",
+        cuerpo: "Build your emergency fund without thinking.",
+        dato: "6",
+        datoTexto: "months of cushion",
+      },
+      {
+        titulo: "Getting out of debt",
+        cuerpo: "A plan with an exit date, payment by payment.",
+        dato: "2×",
+        datoTexto: "faster with a plan",
       },
     ],
   },
-  creador: {
-    rotulo: "06 · Who builds it",
-    titulo: "Built by a person, not a bank.",
-    cuerpo:
-      "Kanomics is a project by Karel, built in phases from a specification written before the code, with every change tested before it ships.",
-    codigo: "View the code on GitHub",
-    fichaTitulo: "Tech specs",
-    ficha: [
+  pais: {
+    rotulo: "Where it works",
+    titulo: "Made in Ecuador. Ready to grow.",
+    cuerpo: "Each country ships as a package: currency, format, time zone and taxes. Ecuador is the first.",
+    ecuador: "Ecuador",
+    activo: "Available",
+    datos: [
+      ["Currency", "USD"],
+      ["Taxes", "SRI deductions"],
+      ["Social security", "IESS 9.45%"],
+      ["Deposit insurance", "Cosede $32,000"],
+    ],
+    proximamente: "Coming soon",
+    otros: ["Peru", "Colombia", "Mexico"],
+  },
+  precio: {
+    rotulo: "Pricing",
+    titulo: "Everything included. No fine print.",
+    plan: "Full Kanomics",
+    periodo: "forever",
+    incluye: [
+      "Accounts, transactions and recurring",
+      "Budgets, goals and debts",
+      "Insights with 22 charts",
+      "Advice with a reason",
+      "Tax deductions (SRI)",
+      "Spanish and English",
+    ],
+    nota: "No card. No trials that expire.",
+  },
+  ficha: {
+    rotulo: "Spec sheet",
+    titulo: "Built like a serious product.",
+    creador: "Designed and built by Karel374",
+    codigo: "View the code",
+    filas: [
       ["Interface", "Next.js 16 · React 19 · strict TypeScript"],
-      ["Data", "PostgreSQL · Prisma · money in integer cents"],
-      ["Access", "Google OAuth · data isolated per user"],
-      ["Quality", "230+ automated tests · CI on every change"],
-      ["Motion", "Three.js · React Three Fiber · GSAP · Lenis"],
-      ["Languages", "Español · English"],
-      ["Cost", "$0 a month · Vercel · Neon · GitHub Actions"],
+      ["Data", "PostgreSQL · Prisma · per-user isolation"],
+      ["Access", "Google via NextAuth · signed sessions"],
+      ["Quality", "Vitest · Playwright · CI on every change"],
+      ["Motion", "Motion · Lenis · reduced motion respected"],
+      ["Languages", "Spanish and English"],
+      ["Cost", "$0 · Vercel Hobby · Neon Free"],
     ],
   },
-  final: {
-    titulo: "What used to slip away now stays.",
-    cuerpo: "Start with what's in your pocket. It's free.",
-    tarjeta: "Open your account",
-    demo: "Try the demo",
-    demoNota: "No sign-up. Erased after 24 hours.",
-    privacidad: "Your data is stored in isolation and never sent to third parties.",
+  faq: {
+    rotulo: "FAQ",
+    titulo: "What you're wondering.",
+    items: [
+      { p: "Is it really free?", r: "Yes. It runs on permanent free plans and has no paid features." },
+      {
+        p: "Do I have to link my bank?",
+        r: "No. You log transactions yourself, in seconds, and reconcile with your bank whenever you want.",
+      },
+      {
+        p: "Who sees my data?",
+        r: "Only you. Every query filters by your account and nothing goes to third parties.",
+      },
+      {
+        p: "Does it work outside Ecuador?",
+        r: "The general parts do: logging, budgets, goals and insights. Local rules ship as country packages.",
+      },
+      {
+        p: "Is the advice financial advice?",
+        r: "No. It's educational and always shows the data that triggered it.",
+      },
+      { p: "Can I export my data?", r: "Yes, from Settings, whenever you want." },
+    ],
   },
-  pie: { hecho: "Made in Ecuador.", codigo: "Code on GitHub" },
-  google: { entrar: "Continue with Google", abriendo: "Opening Google…", sinGoogle: "Sign in" },
+  cierre: {
+    titulo: "Your money, finally clear.",
+    bajada: "Sign in with one click and start seeing where every dollar goes.",
+  },
+  pie: {
+    lema: "Personal finance that's clear, private and free.",
+    producto: "Product",
+    recursos: "Resources",
+    codigo: "Code on GitHub",
+    hecho: "Made in Ecuador",
+    derechos: "Kanomics",
+  },
 };
 
 export const TEXTOS: Record<Idioma, TextosLanding> = { es, en };
+
+export const REPOSITORIO = "https://github.com/Karel374/proyecto-finanzas";

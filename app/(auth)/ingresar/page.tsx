@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { Logo } from "@/components/landing/piezas";
+import { Icono, Palabra } from "@/components/landing/marca";
 import { proveedoresActivos } from "@/lib/auth/opciones";
 
 import { BotonesIngreso } from "./botones-ingreso";
@@ -16,18 +16,19 @@ export default function PaginaIngresar() {
   const ninguno = !proveedores.google && !proveedores.desarrollo;
 
   return (
-    <main className="grid flex-1 lg:grid-cols-[1.15fr_1fr]">
-      <div className="bg-k-fondo-2 relative hidden flex-col justify-between overflow-hidden p-10 lg:flex">
-        <Logo />
-        <p
+    <main className="grid flex-1 lg:grid-cols-[1.1fr_1fr]">
+      <div className="bg-k-tinta relative m-3 hidden flex-col justify-between overflow-hidden rounded-[32px] p-10 text-white lg:flex">
+        <div
           aria-hidden="true"
-          className="k-nombre k-nombre-gigante pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[clamp(10rem,30vw,30rem)] select-none"
-        >
-          K
-        </p>
-        <p className="k-titular relative max-w-[16ch] text-[clamp(2rem,3.2vw,3rem)]">
-          Que cada dólar tenga un destino.
-        </p>
+          className="pointer-events-none absolute -bottom-40 -left-24 size-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(182_242_74/0.3),transparent)]"
+        />
+        <Palabra variante="blanco" alto={24} />
+        <div className="relative">
+          <Icono acabado="medianoche" tam={96} className="drop-shadow-[0_20px_40px_rgb(0_0_0/0.4)]" />
+          <p className="k-titular mt-8 max-w-[14ch] text-[clamp(2.2rem,3.4vw,3.4rem)]">
+            Que cada dólar tenga un destino.
+          </p>
+        </div>
       </div>
 
       <div className="flex flex-col px-6 py-8 sm:px-12">
@@ -35,11 +36,10 @@ export default function PaginaIngresar() {
           <Link href="/" className="text-k-tinta-2 hover:text-k-tinta text-sm transition-colors">
             ← Volver al inicio
           </Link>
-          <Logo className="lg:hidden" />
+          <Palabra alto={20} className="lg:hidden" />
         </div>
         <div className="my-auto flex w-full max-w-sm flex-col gap-8 self-center py-12">
           <div className="flex flex-col gap-3">
-            <p className="k-rotulo text-k-tinta-3">Kanomics</p>
             <h1 className="k-titular text-[clamp(2.25rem,5vw,3.25rem)]">Entra a tus finanzas.</h1>
             <p className="text-k-tinta-2 text-base leading-relaxed">
               Tus gastos, ingresos, cuentas y recurrentes te esperan donde los dejaste.
