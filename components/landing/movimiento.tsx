@@ -144,7 +144,8 @@ export function Contador({
   return (
     <span ref={ref} className={`k-cifra ${className}`}>
       {prefijo}
-      {formato.format(mostrado)}
+      {/* Con "reducir movimiento" o antes de verse, el valor final, sin animar. */}
+      {formato.format(visto && !reducir ? mostrado : valor)}
       {sufijo}
     </span>
   );

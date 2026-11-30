@@ -39,10 +39,23 @@ test("los paneles dicen que sus datos son de ejemplo", async ({ page }) => {
 
 test("el simulador recalcula el ahorro con la fórmula de la app", async ({ page }) => {
   await page.goto("/");
+  // Espera a que React hidrate: un cambio antes de eso se pierde.
+  await page.waitForLoadState("networkidle");
   const deslizador = page.getByLabel(/Si recortas Comida fuera un/);
   await deslizador.scrollIntoViewIfNeeded();
   await deslizador.fill("30");
   // $286,50 en comida fuera × 30 % = $85,95 al mes.
+  await expect(page.getByText("$85,95")).toBeVisible({ timeout: 10_000 });
+});
+
+test("con 'reducir movimiento' el simulador también recalcula", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  // Espera a que React hidrate: un cambio antes de eso se pierde.
+  await page.waitForLoadState("networkidle");
+  const deslizador = page.getByLabel(/Si recortas Comida fuera un/);
+  await deslizador.scrollIntoViewIfNeeded();
+  await deslizador.fill("30");
   await expect(page.getByText("$85,95")).toBeVisible({ timeout: 10_000 });
 });
 
