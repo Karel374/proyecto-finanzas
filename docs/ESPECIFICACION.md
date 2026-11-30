@@ -159,22 +159,23 @@ Decidido el 29 de noviembre de 2026. Reemplaza a la dirección anterior (la mone
 
 ### La marca
 
-- **Nombre:** Kanomics, escrito en minúsculas en el logotipo (`kanomics`) y con mayúscula inicial en el texto corrido.
-- **Símbolo:** una placa de esquinas suaves con una "k" geométrica. Su brazo superior sube a 45° como la línea de un gráfico y termina en un **punto lima**: el dato, el momento en que tu dinero va hacia arriba. El punto de la "i" del logotipo repite ese punto.
-- **Logotipo:** el símbolo y la palabra en Geist SemiBold con el espaciado cerrado (−3,5 %), convertida a trazos para que se vea igual en todas partes.
-- **Archivos** en `public/marca/`, todos en SVG:
+La marca tiene **dos piezas que nunca se juntan**: la palabra y el ícono. Donde va una, no va la otra.
 
-| Archivo | Uso |
+- **La palabra:** `kanomics` en minúsculas, Geist Black con el espaciado muy cerrado (−5,5 %), convertida a trazos. El punto de la "i" es una **esfera lima** con brillo. Es la pieza principal: navegación, pie, documentos y la landing.
+- **El ícono:** una placa de esquinas suaves con una "k" geométrica cuyo brazo sube a 45° como la línea de un gráfico y termina en un punto: el dato, el momento en que tu dinero va hacia arriba. Es para el ícono de la app, el favicon y las redes. Viene en acabados, como un ícono de app de nivel profesional:
+
+| Ícono | Acabado |
 | --- | --- |
-| `logo.svg` | Logotipo principal sobre fondos claros |
-| `logo-sobre-oscuro.svg` | Sobre tinta o fotos oscuras; placa de acero con degradado |
-| `logo-sobre-lima.svg` | Sobre fondos lima |
-| `logo-mono-tinta.svg` y `logo-mono-blanco.svg` | Un solo color: documentos, sellos, marcas de agua |
-| `simbolo.svg` | Ícono de la app y favicon (`app/icon.svg`) |
-| `simbolo-acero.svg`, `simbolo-plata.svg`, `simbolo-lima.svg` | Variantes de color del símbolo |
-| `simbolo-mono-tinta.svg` y `simbolo-mono-blanco.svg` | Símbolo de un solo color |
+| Original | Placa lima vibrante con brillo de vidrio, k tinta y punto tinta |
+| Plata | Metal cepillado, k tinta y punto lima |
+| Medianoche | Vidrio azul acero profundo, k plateada y punto lima con resplandor |
+| Holograma | Placa iridiscente, k tinta con filo plateado y punto de plata |
+| Neón | Tubo lima encendido sobre placa casi negra |
+| Tinta | Plano, para tamaños chicos y el favicon (`app/icon.svg`) |
 
-Reglas del logo: aire mínimo alrededor igual a la altura del punto; tamaño mínimo de 16 px para el símbolo y 96 px de ancho para el logotipo; nunca se estira, se rota, se le pone sombra ni se cambia el color del punto por uno que no sea lima, tinta o blanco.
+**Archivos** en `public/marca/`, todos en SVG: `palabra.svg` (sobre claro), `palabra-blanco.svg` y `palabra-plata.svg` (sobre oscuro), `palabra-mono-tinta.svg` y `palabra-mono-blanco.svg`; `icono-original.svg`, `icono-plata.svg`, `icono-medianoche.svg`, `icono-holograma.svg`, `icono-neon.svg`, `icono-tinta.svg` e `icono-mono-tinta.svg` / `icono-mono-blanco.svg`.
+
+Reglas: aire mínimo alrededor igual a la altura del punto; el ícono mide al menos 16 px y la palabra al menos 96 px de ancho; nunca se estiran, se rotan ni se recolorean fuera de estas versiones.
 
 ### Paleta
 
@@ -190,7 +191,7 @@ La base es **plata y azul acero** (tono de 211°). El acento se obtiene girando 
 | Plata 200 | #CAD3DD | Bordes fuertes, separadores |
 | Plata 100 | #E5EAF0 | Bordes finos, placas claras |
 | Niebla | #F5F7FA | Bandas y fondos de tarjeta |
-| Lima | #A9EF4D | Acento de marca: el punto, chips "Nuevo", último punto de un gráfico, botón sobre tinta |
+| Lima | #A9EF4D, en degradado #ECFF8A → #C2F53F → #86D92F | Acento de marca: el punto (como esfera con brillo), chips "Nuevo", último punto de un gráfico, botón sobre tinta |
 | Lima texto | #446F0B | Lima legible sobre blanco (contraste 6:1) |
 
 El lima es **solo de marca**: nunca pinta un monto. Verde, rojo y ámbar siguen reservados para significado.
@@ -216,14 +217,22 @@ Cada color se define una sola vez como variable CSS en `app/globals.css` y todos
 | `--lima` | Acento de marca | #A9EF4D | #A9EF4D |
 | `--lima-texto` | Lima legible | #446F0B | #C4F57E |
 | `--lima-suave` | Fondo de chips de marca | #EEFAD9 | #22341A |
-| `--ingreso` | Montos y etiquetas de ingreso | #0F7B4F | #4ADE80 |
-| `--ingreso-fondo` | Fondo de etiqueta de ingreso | #DDF5EA | #12301F |
-| `--gasto` | Montos de gasto, estado crítico | #B92E48 | #F47C8E |
-| `--gasto-fondo` | Fondo de etiqueta de gasto | #FCE4E8 | #3A1520 |
-| `--alerta` | Advertencias | #B45309 | #FBBF24 |
-| `--alerta-fondo` | Fondo de advertencia | #FEF3C7 | #3A2A0B |
+| `--ingreso` | Montos y etiquetas de ingreso | #0F6B45 | #6EE7B0 |
+| `--ingreso-fondo` | Fondo de etiqueta de ingreso (degradado) | #E3F8EE → #D2F3E3 | #12301F → #163A27 |
+| `--ingreso-grafico` | Barras y arcos de ingreso (degradado) | #8FE8C0 → #3CC48A | #8FE8C0 → #3CC48A |
+| `--gasto` | Montos de gasto, estado crítico | #A3263D | #FF9AA8 |
+| `--gasto-fondo` | Fondo de etiqueta de gasto (degradado) | #FFE9EC → #FFDDE2 | #3A1520 → #451A27 |
+| `--gasto-grafico` | Barras y arcos de gasto (degradado) | #FFA3AE → #F2607A | #FFA3AE → #F2607A |
+| `--alerta` | Advertencias | #9A4A07 | #FFC37A |
+| `--alerta-fondo` | Fondo de advertencia (degradado) | #FFF2DF → #FFE6C7 | #3A2A0B → #45320E |
+| `--alerta-grafico` | Barras y arcos de advertencia (degradado) | #FFC98A → #FF9A4A | #FFC98A → #FF9A4A |
+| `--info` | Datos neutros y proyecciones | #0B5F86 | #7CD3F2 |
+| `--info-fondo` | Fondo de etiqueta neutra (degradado) | #E2F6FB → #D4EEFA | #0E2C3A → #123545 |
+| `--info-grafico` | Barras y arcos neutros (degradado) | #7FDDF0 → #3BA7E8 | #7FDDF0 → #3BA7E8 |
 
 Reglas de uso del color:
+
+- Los colores de significado nunca van enteros ni planos: se usan como **degradados suaves** (fondos de etiqueta, arcos y barras de gráficos), con el texto en su tono oscuro para que se lea. Así se ven como los gráficos de anillo de las apps de primer nivel.
 
 - Un monto nunca depende solo del color. El gasto lleva el signo − y el ingreso el signo +, además de su color.
 - Toda alerta lleva ícono y texto. El ámbar o el rojo solos no bastan.
@@ -263,13 +272,13 @@ La dirección `/` (español) y `/en` (inglés) es una landing para quien no tien
 Las secciones, en orden:
 
 0. **Navegación flotante.** Píldora blanca translúcida centrada arriba: logotipo, Producto (menú con las funciones), Cómo funciona, Privacidad, Ficha técnica, selector ES/EN y botón "Probar la demo". Al bajar se compacta, y un fondo suave se desliza bajo el enlace de la sección activa.
-1. **Hero.** Chip lima "Nuevo · …", titular grande, subtítulo, los dos botones y, a la derecha, **el panel vivo**: tarjetas de balance del mes, gastado hoy, tasa de ahorro y salud financiera; un gráfico de línea que se dibuja con un cursor que recorre los días; y avisos de recomendaciones con su porqué. Al cargar, el panel se arma por piezas, las cifras cuentan hasta su valor y el gráfico se traza. Fondo plata con un degradado acero muy sutil y una rejilla fina.
+1. **Hero: el panel detrás de las montañas.** Cielo plata y azul acero con nubes suaves, el titular gigante con el ícono de la k incrustado entre las palabras (por ejemplo "Tu dinero [k] en claro"), subtítulo, los dos botones y una fila de sellos (seguridad, costo $0, tiempo de registro). Abajo, una cordillera en capas (SVG propio, con perspectiva atmosférica: las capas lejanas más claras y azuladas) **esconde el panel de Kanomics**. Al bajar, las capas de montañas se separan a distinto ritmo (parallax), el panel sube y sale de detrás de ellas hasta quedar completo, con menú lateral, tarjetas, gráfico de rendimiento y anillo de distribución. El panel está vivo: las cifras cuentan, el cursor recorre el gráfico, entra un aviso nuevo cada pocos segundos y el anillo cambia de período.
 2. **Cinta de funciones.** Una cinta que se desplaza sola con chips de ícono: Presupuestos, Metas, Deudas, Patrimonio, Inversión, Deducibles SRI, Recurrentes, Análisis, Revisión mensual… Se pausa al pasar el mouse.
 3. **Las tres preguntas.** ¿Cuánto me queda?, ¿en qué se me va? y ¿qué debería hacer?, cada una respondida por un mini panel animado.
 4. **Rejilla de funciones (bento).** Tarjetas de distinto tamaño: cuentas con sus saldos, presupuestos con barras que cambian de estado al 80 % y al 100 %, metas con su anillo de progreso, deudas con avalancha contra bola de nieve, un registro que se escribe solo en menos de 10 segundos y una recomendación con el dato que la disparó.
 5. **Recorrido fijo.** A la izquierda una lista (Registrar, Cuentas, Presupuestos, Metas, Análisis, Recomendaciones) que se marca sola; a la derecha un panel grande que se queda fijo y cambia de pantalla con el scroll, con transiciones suaves entre una y otra.
 6. **Panel interactivo.** Un panel de verdad para tocar: pestañas de día, semana, mes y año; gráfico con detalle al pasar el mouse; y el simulador "¿Qué pasa si…?" con un deslizador que recalcula el ahorro al instante. Usa las mismas funciones de `lib/calculos/` que la app, sobre un juego de datos de ejemplo.
-7. **Empieza en tres pasos.** 01 Entra con Google, 02 Elige tu país, 03 Registra tu primer gasto; una línea los une y se llena con el scroll.
+7. **Empieza en tres pasos.** Pestañas Paso 01, 02 y 03 que avanzan solas y con el scroll: entra con Google, elige tu país, registra tu primer gasto. Cada paso muestra una ilustración animada (íconos en círculos unidos por líneas punteadas que se recorren) y a la izquierda dos cifras grandes.
 8. **Cifras del producto.** Contadores que suben al aparecer, todos verdaderos y verificables: 28 reglas de recomendación, 22 gráficos de análisis, menos de 10 segundos para registrar, $0 de costo, 2 idiomas y 0 datos enviados a terceros.
 9. **Privacidad.** Datos separados por usuario, ningún dato financiero sale a terceros, sin IA externa, código abierto para revisarlo.
 10. **Para quién.** Estudiantes y pasantes, profesionales jóvenes, freelancers y quien quiere salir de deudas, cada uno con lo que la app le resuelve.
@@ -284,7 +293,7 @@ Las secciones, en orden:
 
 Reglas:
 
-- **Datos de ejemplo, producto real.** Los paneles son componentes reales de la app alimentados con un juego de datos de ejemplo, y llevan la etiqueta "Datos de ejemplo". No hay testimonios, cifras de uso, logos de clientes ni porcentajes de mercado inventados: las únicas cifras son las del propio producto.
+- **Cifras provisionales y sustentables.** Mientras la app no tenga usuarios, la landing puede mostrar cifras inventadas siempre que sean **creíbles y que después se puedan sustentar** (por ejemplo "registra un gasto en 6 segundos" o "4,9 de valoración"). Todas viven en un solo archivo, `lib/landing/cifras.ts`, cada una con `provisional: true` y una nota de cómo se va a sustentar, para reemplazarlas por datos reales cuando existan. Los montos de los paneles son de ejemplo y lo dicen.
 - **Textos.** Hablan de lo que hace el sistema y de lo que el usuario consigue, nunca de números de fase.
 - **Rendimiento.** La landing sale estática. Los gráficos de la landing son SVG propios, no ECharts, para que pese poco. Sin videos ni 3D. Las animaciones se pausan fuera de pantalla.
 - **Accesibilidad.** Contraste AA, todo usable con teclado, y con "reducir movimiento" no hay scroll suave, secciones fijas ni contadores: el contenido se ve completo y quieto. Funciona desde 360 px de ancho; en celular el recorrido fijo pasa a pestañas.

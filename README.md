@@ -106,93 +106,13 @@ Estas reglas guían todo el código y no se negocian:
 
 ### Qué incluye la fase 2
 
-| Pieza                    | Qué hace                                                                                                                                                                        |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Inicio de sesión**     | NextAuth v4 con sesiones JWT. Entra con Google si `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` están configuradas, o con el acceso de desarrollo en tu computadora.              |
-| **Acceso de desarrollo** | El botón "Entrar como desarrollador" entra con un usuario de prueba. Solo existe con `NODE_ENV=development` y `ACCESO_DESARROLLO=true`; si no, su ruta responde 404.            |
-| **Protección de rutas**  | `proxy.ts` manda a `/ingresar` a quien no tiene sesión, y al inicio a quien ya la tiene.                                                                                        |
-| **Siembra por usuario**  | Al crearse un usuario recibe, en una sola transacción, 15 categorías, sus ajustes por defecto, la cuenta Efectivo y 71 ideas de ingreso. Si algo falla, no queda nada a medias. |
-| **Menú lateral**         | Los cinco bloques de la especificación (Día a día, Futuro, Crecer, Entender y Herramientas), con el botón "Registrar" arriba. Por debajo de 1280 px se reduce a íconos.         |
-| **Tema**                 | Claro, oscuro o según el sistema. Se guarda en Ajustes y en una cookie, y se aplica antes de pintar la página para que no parpadee.                                             |
-
-Las secciones del menú muestran por ahora en qué fase se construyen.
-
-#### Por qué un adaptador de autenticación propio
-
-El adaptador oficial de Prisma para NextAuth crea el usuario y termina ahí. La especificación pide
-que el usuario y sus datos iniciales se creen juntos, así que `lib/datos/adaptador-auth.ts` crea el
-usuario y lo siembra dentro de la misma transacción. Con sesiones JWT solo hacen falta los métodos
-de usuario y de cuenta vinculada.
-
-### Qué incluye la fase 3
-
-| Pieza                   | Qué hace                                                                                                                                                                                                                        |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`lib/dinero.ts`**     | Formato `$1.234,50` de Ecuador, signo − o + según el tipo, porcentajes con un decimal (`12,5 %`), divisiones redondeadas al centavo, "Sin datos" al dividir para cero, y la lectura de lo que escribe el usuario a centavos.    |
-| **`lib/fechas.ts`**     | "Hoy" en la hora de Ecuador, semanas de lunes a domingo, los períodos Hoy, Esta semana, Este mes, Este año y Rango, días transcurridos y restantes, el período anterior para comparar y el ajuste del día 31 al último del mes. |
-| **Cliente del usuario** | `lib/datos/cliente.ts` agrega `usuarioId` a toda lectura, actualización y borrado, y lo fuerza en toda creación. Un id de otro usuario se comporta como si no existiera.                                                        |
-| **Acciones tipadas**    | `lib/acciones.ts` valida cada Server Action con Zod y responde siempre con un resultado tipado: los datos, o un código de error con su mensaje en español y el error de cada campo.                                             |
-
-#### Cómo se lee un monto
-
-El usuario puede escribir el monto como lo hace en Ecuador o como lo copió de otro lado. La regla
-es fija y está probada:
-
-| Escribe    | Se guarda        | Por qué                                                   |
-| ---------- | ---------------- | --------------------------------------------------------- |
-| `45,50`    | 4.550 centavos   | Solo con coma, la coma es decimal.                        |
-| `45.50`    | 4.550 centavos   | Solo con punto y sin grupos de tres, el punto es decimal. |
-| `1.234`    | 123.400 centavos | Solo con punto y en grupos de tres, el punto es de miles. |
-| `1.234,56` | 123.456 centavos | Con los dos, el último que aparece es el decimal.         |
-| `12,345`   | Se rechaza       | Serían tres decimales.                                    |
-
-#### Por qué un cliente del usuario y no un filtro en cada consulta
-
-Escribir `where: { usuarioId }` a mano en cada consulta funciona hasta el día en que alguien lo
-olvida. El cliente del usuario lo agrega solo, y una regla de ESLint impide que los módulos de
-`lib/datos/` usen el cliente crudo de Prisma. Solo cinco archivos de infraestructura pueden
-hacerlo: el propio cliente, la conexión, la siembra, el adaptador de autenticación y las tareas
-del cron.
-
-### Qué incluye la fase 4
-
-| Pieza                  | Qué hace                                                                                                                                                                                                         |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Panel de registro**  | Se abre con el botón "Registrar" o la tecla `N` desde cualquier pantalla, con el cursor en el monto y la última categoría ya elegida. `Enter` guarda y cierra; `Shift + Enter` guarda y deja el panel abierto.   |
-| **Gastos e ingresos**  | Monto, categoría con su color, fecha (con atajos Hoy y Ayer), cuenta y nota. El método de pago sale del tipo de cuenta. Un gasto de más de 5 veces el promedio de su categoría pide confirmación.                |
-| **Transferencias**     | Entre cuentas propias, desde el mismo panel. Mueven los saldos pero no cuentan como ingreso ni gasto.                                                                                                            |
-| **Plantillas**         | Hasta 6 accesos directos ("Almuerzo, $3,50, Alimentación, Efectivo") que registran con un clic y la fecha de hoy.                                                                                                |
-| **Página Movimientos** | Filtros por período, tipo, categorías, cuentas y texto; ingresos, gastos y balance del resultado; tabla agrupada por día con su subtotal; 50 por página; editar y borrar con "Deshacer". `/` enfoca el buscador. |
-| **Recurrentes**        | Reglas semanales, mensuales o anuales. El día 31 cae el último día de los meses cortos. Se pueden pausar, editar (solo afecta lo futuro) y borrar.                                                               |
-| **Cron diario**        | `api/cron/diario`, a las 00:05 de Ecuador según `vercel.json`, protegido con `CRON_SECRET`. Al abrir la app corre la misma generación como respaldo. Correrlo de más nunca duplica.                              |
-| **Página Cuentas**     | Saldo de cada cuenta (la tarjeta como deuda), total disponible, lo que se debe en tarjetas, próximos pagos, transferencias recientes y el botón "Cuadrar" para comparar con el saldo real del banco.             |
-
-#### Cómo se calcula el saldo
-
-Saldo inicial + ingresos − gastos + transferencias que entran − transferencias que salen, contando
-desde la fecha del saldo inicial. En una tarjeta de crédito el saldo es la deuda, así que los signos
-se invierten: un gasto con la tarjeta la sube y un pago desde el banco la baja.
-
-#### Por qué el cron no puede duplicar
-
-Cada recurrente guarda la última fecha que generó y solo avanza desde ahí. Además, la base tiene un
-índice único por recurrente y fecha, y la generación inserta con "saltar duplicados". Así, aunque
-el cron corra dos veces, o el cron y el respaldo corran al mismo tiempo, cada ocurrencia existe una
-sola vez. Hay pruebas para los dos casos.
-
-### Fase 4b, en construcción: la marca y la landing de Kanomics
-
-La primera landing contaba la historia con una moneda 3D. Se está rehaciendo con otra idea: **mostrar
-el producto funcionando** en vez de una metáfora. Ya está lista la marca; la landing nueva es lo
-siguiente.
-
-| Pieza                 | Qué es                                                                                                                                                                  |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Símbolo**           | Una "k" geométrica cuyo brazo sube como la línea de un gráfico y termina en un punto lima: el dato, el momento en que el dinero va hacia arriba.                        |
-| **Logotipo**          | El símbolo y la palabra `kanomics` en Geist SemiBold, convertida a trazos. El punto de la "i" repite el punto lima.                                                     |
-| **Paleta**            | Plata y azul acero como base; el acento lima sale de girar 125° la rueda de color desde ese azul. Verde, rojo y ámbar quedan solo para ingresos, gastos y avisos.       |
-| **Variantes**         | Logotipo para fondo claro, oscuro y lima, versiones de un solo color y cuatro símbolos de color, todos en SVG en `public/marca/`.                                       |
-| **Landing (próxima)** | Panel vivo en el hero, rejilla de funciones, recorrido fijo que cambia con el scroll, panel interactivo con las mismas fórmulas de la app y cifras reales del producto. |
+| Pieza                  | Qué es                                                                                                                                                     |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **La palabra**         | `kanomics` en Geist Black con el espaciado muy cerrado; el punto de la "i" es una esfera lima. Es la pieza principal.                                      |
+| **El ícono**           | Una "k" geométrica cuyo brazo sube como la línea de un gráfico y termina en un punto: el dato que va hacia arriba. Nunca va pegado a la palabra.           |
+| **Acabados del ícono** | Original (lima), Plata, Medianoche, Holograma, Neón y Tinta (favicon), más versiones de un solo color.                                                     |
+| **Paleta**             | Plata y azul acero de base; lima vibrante como acento. Ingresos, gastos, avisos y datos neutros van en degradados suaves, nunca en colores planos.         |
+| **Landing (próxima)**  | El panel de la app escondido detrás de una cordillera que se abre con el scroll, rejilla de funciones, recorrido fijo, panel interactivo y pasos animados. |
 
 El detalle completo (tokens, botones, secciones y reglas) está en la sección 3 de la
 [especificación](docs/ESPECIFICACION.md).
